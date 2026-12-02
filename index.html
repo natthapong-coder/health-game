@@ -1,0 +1,3203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผจญภัยโลกสมดุลกาย-จิต (Healthy Mind Quest) — สุขศึกษา ม.2</title>
+  <style>
+    :root {
+      --primary: #2d6a43;
+      --on-primary: #ffffff;
+      --primary-container: #cde8d5;
+      --on-primary-container: #133620;
+      --tertiary: #8f5822;
+      --tertiary-container: #f8dfc2;
+      --on-tertiary-container: #381e06;
+      --error: #b3261e;
+      --error-container: #f9dedc;
+      --positive: #2d6a43;
+
+      --surface: #f7f4eb;
+      --surface-container-low: #f1ede2;
+      --surface-container: #eae5d8;
+      --surface-card-white: #fffdf8;
+      --on-surface: #2a302b;
+      --on-surface-variant: #555e56;
+      --outline-variant: #c8cfc6;
+      --border-soft: 1px solid #dcd7c9;
+
+      --game-sky-top: #cfe9f2;
+      --game-sky-bottom: #f6efe2;
+      --game-hill-far: #b8d3be;
+      --game-hill-near: #8cb597;
+      --game-grass: #458559;
+      --game-soil: #8e613e;
+      --game-soil-dark: #6b472b;
+      --game-brick: #b56536;
+      --game-qblock: #d99426;
+      --game-qblock-used: #9d9487;
+      --game-coin: #f0b429;
+      --game-coin-shine: #fff1b8;
+      --game-hero-hat: #c84b31;
+      --game-hero-suit: #366948;
+      --game-hero-skin: #f5cfa8;
+      --game-enemy-stress: #6d4c7d;
+      --game-enemy-anger: #c4492c;
+      --game-flag-pole: #4a524b;
+      --game-cloud: #fffdf8;
+
+      --font-headline: "Noto Sans Thai", "Sarabun", sans-serif;
+      --font-body: "Noto Sans Thai", "Sarabun", sans-serif;
+      --font-label: "Noto Sans Thai", "Sarabun", sans-serif;
+
+      --space-xs: 6px;
+      --space-sm: 10px;
+      --space-md: 16px;
+      --space-lg: 22px;
+
+      --rounded: 12px;
+      --rounded-lg: 18px;
+      --rounded-full: 999px;
+
+      --shadow-soft: 0 4px 14px rgba(42, 48, 43, 0.08);
+      --dur-micro: 160ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--surface);
+      color: var(--on-surface);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    .page-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .site-header {
+      background-color: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .kicker {
+      margin: 0 0 4px 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .app-subtitle {
+      margin: 4px 0 0 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.93; }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--surface-container-low); }
+
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: #e4c199;
+    }
+
+    .btn-danger-soft {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: #e7b8b4;
+    }
+
+    .settings-drawer {
+      background-color: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .qr-box {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+
+    .qr-box canvas {
+      background-color: #ffffff;
+      border-radius: 8px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .quest-strip {
+      background-color: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .strip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .strip-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .strip-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .strip-cell {
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .strip-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .strip-cell.is-peak {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .register-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card.is-leaf-highlight {
+      background: linear-gradient(180deg, #f3faf5 0%, var(--surface-card-white) 100%);
+      border-color: #b7d8c2;
+    }
+
+    .section-heading {
+      margin: 0 0 6px 0;
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .key-figure-label {
+      margin: 0 0 4px 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .key-figure-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .leaf-divider {
+      border: 0;
+      border-top: var(--border-soft);
+      margin: var(--space-md) 0;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .inline-row-end {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .inline-row-end .field {
+      flex: 1 1 280px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: #ffffff;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status-banner.is-info {
+      background-color: #eaf2f7;
+      color: #1f4662;
+      border-color: #c5d9e8;
+    }
+
+    .status-banner.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: #9ec9ad;
+    }
+
+    .status-banner.is-warn {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: #e2be94;
+    }
+
+    .status-banner.is-error {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: #e5b2ae;
+    }
+
+    .game-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hud-bar {
+      background-color: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(7, minmax(95px, 1fr));
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hud-item {
+      background-color: var(--surface-container-low);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hud-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-val {
+      font-size: 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-val.is-warn { color: var(--tertiary); }
+    .hud-val.is-urgent { color: var(--error); }
+
+    .canvas-stage {
+      position: relative;
+      background-color: var(--game-sky-top);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(24, 30, 25, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 10;
+    }
+
+    .quiz-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92%;
+      overflow-y: auto;
+      background-color: var(--surface-card-white);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .quiz-badge {
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: #ffffff;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .opt-letter {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .quiz-continue-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .controls-deck {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .touch-pad-group {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .touch-btn {
+      min-width: 64px;
+      min-height: 54px;
+      padding: 8px 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: #ffffff;
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      touch-action: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .touch-btn.is-primary-ctl {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .touch-btn.is-ochre-ctl {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .touch-btn.is-pressed {
+      transform: translateY(2px) scale(0.96);
+    }
+
+    .controls-hint {
+      flex: 1 1 220px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .summary-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .data-table-wrap { overflow-x: auto; }
+
+    table.canopy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.canopy-table th,
+    table.canopy-table td {
+      padding: 8px 10px;
+      border-bottom: var(--border-soft);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.canopy-table th {
+      background-color: var(--surface-container);
+      font-weight: 700;
+    }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .review-item {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+    }
+
+    .review-item.is-wrong { border-left-color: var(--error); }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .score-rule-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .muted-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .hud-bar { grid-template-columns: repeat(4, minmax(85px, 1fr)); }
+      .summary-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .register-layout,
+      .share-grid,
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); }
+      .card { padding: var(--space-md); }
+      .hud-bar { grid-template-columns: repeat(2, minmax(90px, 1fr)); }
+      .touch-btn { min-width: 56px; min-height: 50px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="site-header">
+      <div class="header-title-group">
+        <p class="kicker">สุขศึกษา ม.2 ภาคเรียนที่ 2 • ตัวชี้วัด พ 4.1 ม.2/5</p>
+        <h1 class="app-title">ผจญภัยโลกสมดุลกาย-จิต (Healthy Mind Quest)</h1>
+        <p class="app-subtitle">เกมผจญภัย 2 มิติพิชิต 3 ด่านใหญ่ 15 คำถาม และอุปสรรคความเครียด 12 จุด ภายในเวลา 10 นาที</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-sound-toggle" class="btn btn-secondary" onclick="toggleSound()">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label">เปิดเสียง</span>
+        </button>
+        <button type="button" id="btn-share-toggle" class="btn btn-primary" onclick="toggleShareDrawer()">
+          <span aria-hidden="true">📱</span>
+          <span>ลิงก์ &amp; QR Code</span>
+        </button>
+        <button type="button" id="btn-settings-toggle" class="btn btn-ochre" onclick="toggleSettingsDrawer()">
+          <span aria-hidden="true">⚙️</span>
+          <span>ตั้งค่า Google Sheets</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="share-drawer" class="settings-drawer hidden" aria-label="แชร์ลิงก์และ QR Code ให้นักเรียน">
+      <div class="quiz-header-row">
+        <div>
+          <h2 class="section-heading">แชร์ลิงก์และ QR Code ให้นักเรียนเข้าเล่น</h2>
+          <p class="muted-note">นำลิงก์เว็บเกมที่อัปโหลดขึ้นโฮสต์แล้ว (เช่น GitHub Pages หรือ Netlify) มาสร้าง QR Code ให้เด็กสแกนเข้าเล่นได้ทันที</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleShareDrawer()">ปิดหน้าต่าง</button>
+      </div>
+
+      <div class="share-grid">
+        <div class="form-grid">
+          <div class="field">
+            <label for="share-url-input">ลิงก์หน้าเกมสำหรับแชร์ให้นักเรียน</label>
+            <input type="url" id="share-url-input" placeholder="https://..." oninput="renderQrForCurrentInput()">
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="copyShareUrl()">
+              <span aria-hidden="true">📋</span>
+              <span>คัดลอกลิงก์</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="useCurrentBrowserUrl()">ใช้ลิงก์หน้าปัจจุบัน</button>
+            <button type="button" class="btn btn-ochre" onclick="downloadQrPng()">
+              <span aria-hidden="true">⬇️</span>
+              <span>ดาวน์โหลด QR Code</span>
+            </button>
+          </div>
+          <div id="share-status-msg" class="status-banner is-info hidden" role="status"></div>
+          <p class="muted-note"><strong>คำแนะนำ:</strong> หากเปิดไฟล์จากเครื่องโดยตรง (<code>file://</code>) นักเรียนในเครื่องอื่นจะเปิดลิงก์นั้นไม่ได้ แนะนำให้นำไฟล์ <code>index.html</code> ไปวางบนเว็บโฮสต์ฟรี เช่น GitHub Pages หรือ Netlify Drop แล้วนำ URL <code>https://...</code> มาวางในช่องด้านบนครับ</p>
+        </div>
+
+        <div class="qr-box">
+          <canvas id="qr-canvas" width="180" height="180" aria-label="QR Code สำหรับเข้าเล่นเกม"></canvas>
+          <span id="qr-caption" class="muted-note" style="font-weight: 700;">สแกนเพื่อเข้าเล่นเกม</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings-drawer" class="settings-drawer hidden" aria-label="ตั้งค่าการเชื่อมต่อ Google Sheets">
+      <div class="quiz-header-row">
+        <div>
+          <h2 class="section-heading">ตั้งค่าการเชื่อมต่อ Google Sheets (สำหรับครูผู้สอน)</h2>
+          <p class="muted-note">ฝังลิงก์ Google Apps Script Web App URL ไว้เรียบร้อยแล้ว และสามารถแก้ไขหรือล้างค่าได้ตามต้องการ</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleSettingsDrawer()">ปิดหน้าต่าง</button>
+      </div>
+
+      <div class="inline-row-end">
+        <div class="field">
+          <label for="sheet-url-input">Google Apps Script Web App URL</label>
+          <input type="url" id="sheet-url-input" placeholder="วางลิงก์ Web App URL ที่ลงท้ายด้วย /exec">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="saveSheetSettings()">บันทึก URL</button>
+        <button type="button" class="btn btn-secondary" onclick="resetDefaultSheetUrl()">คืนค่าลิงก์เริ่มต้น</button>
+        <button type="button" class="btn btn-secondary" onclick="clearSheetUrl()">ล้าง URL</button>
+      </div>
+
+      <div id="sheet-settings-msg" class="status-banner is-info hidden" role="status"></div>
+
+      <div id="local-records-section" class="hidden">
+        <h3 style="margin: 0 0 var(--space-xs) 0; font-size: 1rem;">บันทึกผลการเล่นทั้งหมดในอุปกรณ์นี้ (<span id="total-records-count">0</span> รายการ)</h3>
+        <div class="data-table-wrap">
+          <table class="canopy-table">
+            <thead>
+              <tr>
+                <th>ห้อง</th>
+                <th>เลขที่</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>รอบ</th>
+                <th>คะแนนรวม</th>
+                <th>สถานะส่งชีต</th>
+              </tr>
+            </thead>
+            <tbody id="all-records-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top: var(--space-sm); display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="exportAllRecordsCsv()">ส่งออกบันทึกทั้งหมด (CSV)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="quest-strip" aria-label="ความคืบหน้าด่านและสิทธิ์การเล่น">
+      <div class="strip-group">
+        <span class="strip-label">เส้นทางผจญภัย (5,800m):</span>
+        <div class="strip-cells">
+          <span id="zone-pill-1" class="strip-cell is-prep">1. สมดุลกาย-จิต</span>
+          <span id="zone-pill-2" class="strip-cell">2. อารมณ์และความเครียด</span>
+          <span id="zone-pill-3" class="strip-cell">3. สุขภาพจิตดี &amp; เส้นชัย</span>
+        </div>
+      </div>
+      <div class="strip-group">
+        <span class="strip-label">สิทธิ์การเล่น (สูงสุด 3 ครั้ง):</span>
+        <div class="strip-cells">
+          <span id="attempt-pill-1" class="strip-cell">ครั้งที่ 1</span>
+          <span id="attempt-pill-2" class="strip-cell">ครั้งที่ 2</span>
+          <span id="attempt-pill-3" class="strip-cell">ครั้งที่ 3</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="screen-register" class="register-layout">
+      <section class="card is-interactive" aria-labelledby="reg-heading">
+        <h2 id="reg-heading" class="section-heading">ลงทะเบียนนักเรียนก่อนเริ่มภารกิจ</h2>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">กรอกชื่อ ชั้น/ห้อง และเลขที่ให้ถูกต้อง ระบบจำกัดสิทธิ์การเล่น <strong>ไม่เกิน 3 ครั้งต่อคน</strong> และสุ่มคำถาม 15 ข้อไม่ซ้ำจากคลัง 30 ข้อทุกครั้ง</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="reg-name">ชื่อ-นามสกุล</label>
+            <input type="text" id="reg-name" placeholder="เช่น เด็กหญิงใจดี รักสุขภาพ" oninput="refreshStudentAttemptPreview()">
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="reg-room">ชั้น / ห้อง</label>
+              <select id="reg-room" onchange="refreshStudentAttemptPreview()">
+                <option value="ม.2/1">ม.2/1</option>
+                <option value="ม.2/2">ม.2/2</option>
+                <option value="ม.2/3">ม.2/3</option>
+                <option value="ม.2/4">ม.2/4</option>
+                <option value="ม.2/5">ม.2/5</option>
+                <option value="ม.2/6">ม.2/6</option>
+                <option value="ม.2/7">ม.2/7</option>
+                <option value="ม.2/8">ม.2/8</option>
+                <option value="ม.2/9">ม.2/9</option>
+                <option value="ม.2/10">ม.2/10</option>
+                <option value="ม.2/11">ม.2/11</option>
+                <option value="ม.2/12">ม.2/12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-number">เลขที่</label>
+              <input type="number" id="reg-number" min="1" max="60" placeholder="เช่น 15" oninput="refreshStudentAttemptPreview()">
+            </div>
+          </div>
+
+          <div id="reg-attempt-status" class="status-banner is-info">
+            กรอกชื่อและเลขที่เพื่อตรวจสอบสิทธิ์การเล่น (0 / 3 ครั้ง)
+          </div>
+
+          <div id="reg-error-msg" class="status-banner is-error hidden" role="alert"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" id="btn-start-game" class="btn btn-primary" onclick="startGame()">
+              <span aria-hidden="true">🎮</span>
+              <span>เริ่มเล่นเกม (เวลา 10:00 นาที)</span>
+            </button>
+            <button type="button" id="btn-view-last-summary" class="btn btn-secondary hidden" onclick="viewLastStudentSummary()">
+              ดูสรุปคะแนนล่าสุดและส่ง Google Sheets
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card is-leaf-highlight" aria-labelledby="rules-heading">
+        <p class="key-figure-label">กติกาและการคิดคะแนนเต็ม 10.00 คะแนน</p>
+        <h2 id="rules-heading" class="section-heading">พิชิต 3 ด่าน 15 คำถาม 12 อุปสรรค</h2>
+        <ul class="score-rule-list">
+          <li><strong>1. ตอบคำถามสุขศึกษา (5.00 คะแนน):</strong> โหม่งหรือกดโต้ตอบอิฐคำถาม <code>?</code> ทั้งหมด 15 ข้อ (ข้อละ ~0.33 คะแนน) สุ่มไม่ซ้ำจากคลัง 30 ข้อ</li>
+          <li><strong>2. ภารกิจในเกม (3.00 คะแนน):</strong> เก็บเหรียญสมดุล 35 เหรียญ (1.50), กระโดดเหยียบอุปสรรคความเครียด 12 จุด (0.75) และแตะธงเส้นชัย (0.75)</li>
+          <li><strong>3. โบนัสความเร็ว (2.00 คะแนน):</strong> เข้าเส้นชัยในเวลา 10 นาที (600 วินาที) ยิ่งเร็วโบนัสยิ่งสูง (เหลือเวลาตั้งแต่ 420 วินาทีขึ้นไปรับเต็ม 2.00)</li>
+        </ul>
+        <hr class="leaf-divider">
+        <p class="muted-note"><strong>การควบคุม:</strong> คีย์บอร์ดใช้ <code>← →</code> หรือ <code>A D</code> เดิน, <code>Space / ↑ / W</code> กระโดด, <code>E</code> โต้ตอบอิฐคำถาม หรือใช้ปุ่มสัมผัสด้านล่างหน้าจอเกม</p>
+      </aside>
+    </main>
+
+    <section id="screen-game" class="game-shell hidden" aria-label="หน้าจอเกมผจญภัย">
+      <div class="hud-bar">
+        <div class="hud-item">
+          <span class="hud-label">ผู้เล่น / รอบ</span>
+          <span id="hud-player" class="hud-val">-</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">เวลาที่เหลือ</span>
+          <span id="hud-timer" class="hud-val">10:00</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">พลังใจ</span>
+          <span id="hud-hearts" class="hud-val">5 / 5</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">คำถาม</span>
+          <span id="hud-questions" class="hud-val">0 / 15</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">เหรียญสมดุล</span>
+          <span id="hud-coins" class="hud-val">0 / 35</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">ปราบความเครียด</span>
+          <span id="hud-obstacles" class="hud-val">0 / 12</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">คะแนนสะสม</span>
+          <span id="hud-score" class="hud-val">0.00</span>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="game-canvas" width="960" height="540" aria-label="พื้นที่เล่นเกม 2 มิติ"></canvas>
+
+        <div id="quiz-overlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-q-text">
+          <div class="quiz-card">
+            <div class="quiz-header-row">
+              <span id="quiz-cat-badge" class="quiz-badge">หมวดหมู่</span>
+              <span id="quiz-progress-label" class="strip-label">คำถามที่ 1 / 15</span>
+            </div>
+            <p id="quiz-q-text" class="quiz-question-text">กำลังโหลดคำถาม…</p>
+            <div id="quiz-options-list" class="quiz-options"></div>
+            <div id="quiz-feedback-box" class="status-banner hidden"></div>
+            <div id="quiz-continue-row" class="quiz-continue-row hidden">
+              <button type="button" id="btn-quiz-continue" class="btn btn-primary" onclick="closeQuizOverlay()">ลุยต่อเลย!</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="flag-prompt-overlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="flag-prompt-title">
+          <div class="quiz-card">
+            <h3 id="flag-prompt-title" class="section-heading">ถึงธงเส้นชัยแล้ว!</h3>
+            <p id="flag-prompt-desc" style="margin: 0;">คุณตอบคำถามไปแล้ว 0 / 15 ข้อ ต้องการจบภารกิจและคำนวณคะแนนทันที หรือเดินย้อนกลับไปเก็บอิฐคำถามให้ครบก่อน?</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: flex-end;">
+              <button type="button" class="btn btn-secondary" onclick="resumeFromFlagPrompt()">กลับไปเก็บคำถามเพิ่ม</button>
+              <button type="button" class="btn btn-primary" onclick="confirmReachGoal()">เข้าเส้นชัยและสรุปคะแนน</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-deck" aria-label="ปุ่มควบคุมเกม">
+        <div class="touch-pad-group">
+          <button type="button" id="touch-left" class="touch-btn" aria-label="เดินซ้าย">
+            <span aria-hidden="true">◀</span>
+            <span>ซ้าย</span>
+          </button>
+          <button type="button" id="touch-right" class="touch-btn" aria-label="เดินขวา">
+            <span aria-hidden="true">▶</span>
+            <span>ขวา</span>
+          </button>
+        </div>
+
+        <div class="controls-hint">
+          <div>คีย์บอร์ด: <strong>← →</strong> เดิน • <strong>Space / ↑</strong> กระโดด • <strong>E</strong> โต้ตอบ</div>
+          <div style="margin-top: var(--space-xs);">
+            <button type="button" id="btn-end-early" class="btn btn-danger-soft" style="min-height: 36px; padding: 4px 12px; font-size: 0.82rem;" onclick="handleEarlyFinishClick(this)">ยุติรอบนี้และสรุปคะแนน</button>
+          </div>
+        </div>
+
+        <div class="touch-pad-group">
+          <button type="button" id="touch-interact" class="touch-btn is-ochre-ctl" aria-label="โต้ตอบ">
+            <span aria-hidden="true">⚡</span>
+            <span>โต้ตอบ</span>
+          </button>
+          <button type="button" id="touch-jump" class="touch-btn is-primary-ctl" aria-label="กระโดด">
+            <span aria-hidden="true">▲</span>
+            <span>กระโดด</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-summary" class="game-shell hidden" aria-label="สรุปผลคะแนนหลังจบเกม">
+      <div class="card is-leaf-highlight">
+        <div class="quiz-header-row">
+          <div>
+            <p id="sum-reason-badge" class="key-figure-label">สรุปผลการผจญภัย</p>
+            <h2 id="sum-student-heading" class="section-heading">ผลคะแนนของนักเรียน</h2>
+          </div>
+          <div style="text-align: right;">
+            <div class="key-figure-label">คะแนนรวมสุทธิ</div>
+            <div id="sum-total-score" class="key-figure-value">0.00 / 10.00</div>
+          </div>
+        </div>
+        <p id="sum-grade-comment" class="muted-note" style="margin-top: var(--space-sm); font-weight: 700;"></p>
+      </div>
+
+      <div class="summary-grid-3">
+        <div class="card">
+          <p class="key-figure-label">1. ความถูกต้องของคำถาม (เต็ม 5.00)</p>
+          <div id="sum-quiz-score" class="key-figure-value">0.00</div>
+          <p id="sum-quiz-detail" class="muted-note">ตอบถูก 0 / 15 ข้อ</p>
+        </div>
+        <div class="card">
+          <p class="key-figure-label">2. ภารกิจในเกม (เต็ม 3.00)</p>
+          <div id="sum-mission-score" class="key-figure-value">0.00</div>
+          <p id="sum-mission-detail" class="muted-note">เหรียญ 0/35 • อุปสรรค 0/12 • เส้นชัย</p>
+        </div>
+        <div class="card">
+          <p class="key-figure-label">3. โบนัสเวลาที่เหลือ (เต็ม 2.00)</p>
+          <div id="sum-time-score" class="key-figure-value">0.00</div>
+          <p id="sum-time-detail" class="muted-note">เหลือเวลา 0 วินาที</p>
+        </div>
+      </div>
+
+      <div class="card is-interactive">
+        <h3 class="section-heading">ส่งผลคะแนนเข้าระบบครูผู้สอน (Google Sheets)</h3>
+        <p id="sum-sheet-target" class="muted-note" style="margin-bottom: var(--space-md);">ระบบจะส่งคะแนนไปบันทึกในแท็บห้องเรียนอัตโนมัติ</p>
+
+        <div id="sum-submit-status" class="status-banner is-info hidden" style="margin-bottom: var(--space-md);" role="status"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" id="btn-submit-sheets" class="btn btn-primary" onclick="submitCurrentResultToSheets()">
+            <span aria-hidden="true">📤</span>
+            <span>ส่งคะแนนเข้า Google Sheets</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="downloadCurrentResultCsv()">ดาวน์โหลด CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="copyCurrentResultText()">คัดลอกผลคะแนน</button>
+          <button type="button" id="btn-play-again" class="btn btn-ochre" onclick="playNextAttempt()">เล่นรอบถัดไป</button>
+          <button type="button" class="btn btn-secondary" onclick="returnToRegister()">กลับหน้าลงทะเบียน</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-heading">ทบทวนคำถามและเฉลยในรอบนี้</h3>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">ตรวจสอบคำตอบที่ถูกต้องและคำอธิบายเพื่อทบทวนความรู้สุขศึกษา ม.2</p>
+        <div id="sum-review-list" class="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    'use strict';
+
+    const QUESTION_BANK = [
+      {
+        id: 'q1',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'ตามความหมายของ "สุขภาพ" ข้อใดกล่าวได้ถูกต้องและครอบคลุมที่สุด?',
+        options: [
+          'สภาวะแห่งความสมบูรณ์ของร่างกาย จิตใจ สังคม และปัญญา รวมถึงดำรงชีวิตได้อย่างเป็นปกติสุข',
+          'สภาวะที่ร่างกายปราศจากโรคภัยไข้เจ็บและความพิการเพียงอย่างเดียว',
+          'ความสามารถในการออกกำลังกายและเล่นกีฬาได้หนักกว่าคนทั่วไป',
+          'การไม่รู้สึกโกรธหรือเศร้าใจตลอดเวลาแม้เจอปัญหาใหญ่'
+        ],
+        correctIndex: 0,
+        explanation: 'สุขภาพมิได้หมายถึงเพียงการปราศจากโรคเท่านั้น แต่รวมถึงความสมบูรณ์ทั้งร่างกาย จิตใจ สังคม และปัญญา'
+      },
+      {
+        id: 'q2',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'คำกล่าวใดสะท้อนความสัมพันธ์ของภาวะสมดุลระหว่างสุขภาพกายและสุขภาพจิตได้ตรงตามบทเรียน?',
+        options: [
+          'จิตใจที่แจ่มใสย่อมอยู่ในร่างกายที่สมบูรณ์',
+          'ร่างกายแข็งแรงไม่จำเป็นต้องดูแลจิตใจ',
+          'ความเครียดเกิดขึ้นได้เฉพาะผู้ที่มีโรคประจำตัวเท่านั้น',
+          'สุขภาพจิตดีขึ้นอยู่กับฐานะทางการเงินเป็นหลัก'
+        ],
+        correctIndex: 0,
+        explanation: 'สุขภาพกายและสุขภาพจิตสัมพันธ์กันโดยตรง การสร้างเสริมสุขภาพจึงต้องดูแลควบคู่กันไป'
+      },
+      {
+        id: 'q3',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'จากกรณีศึกษา "ลูกหว้า" นักเรียน ม.2 ที่ช่วยงานบ้าน ดูแลน้อง และทำงานพิเศษจนไม่มีเวลาอ่านหนังสือสอบ ทำให้ปวดศีรษะข้างเดียว เบื่ออาหาร และนอนไม่หลับ แสดงถึงภาวะใด?',
+        options: [
+          'ภาวะไม่สมดุลระหว่างสุขภาพกายและสุขภาพจิตจากความเครียดสะสม',
+          'อาการบาดเจ็บทางสมองจากอุบัติเหตุ',
+          'การขาดสารอาหารประเภทโปรตีนอย่างรุนแรง',
+          'ความสมบูรณ์ของร่างกายและจิตใจที่พร้อมรับการสอบ'
+        ],
+        correctIndex: 0,
+        explanation: 'ความเครียดจากการพักผ่อนไม่พอและกังวลเรื่องสอบส่งผลกระทบให้ร่างกายปวดศีรษะ ปวดท้อง เบื่ออาหาร และนอนไม่หลับ'
+      },
+      {
+        id: 'q4',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'อาการในข้อใดจัดเป็น "อาการทางกาย" เมื่อสุขภาพกายและจิตเสียสมดุล?',
+        options: [
+          'ขมวดคิ้วบ่อย ๆ ปวดศีรษะ แน่นหน้าอก และระบบขับถ่ายผิดปกติ',
+          'รู้สึกว่าตนเองไม่มีคุณค่าและเบื่อชีวิต',
+          'โศกเศร้า น้อยเนื้อต่ำใจ อยากอยู่คนเดียว',
+          'ตกใจง่าย วิตกกังวล และโมโหง่าย'
+        ],
+        correctIndex: 0,
+        explanation: 'ปวดศีรษะ แน่นหน้าอก หายใจติดขัด นอนไม่หลับ และระบบขับถ่ายผิดปกติ เป็นอาการที่แสดงออกทางร่างกาย'
+      },
+      {
+        id: 'q5',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'ข้อใดจัดเป็น "อาการทางจิต" จากความเครียดและความไม่สมดุลของสุขภาพ?',
+        options: [
+          'ไม่มีสมาธิ อยู่นิ่งนาน ๆ ไม่ได้ รู้สึกไม่มีคุณค่า และโศกเศร้า',
+          'ระบบขับถ่ายผิดปกติและท้องผูก',
+          'แน่นหน้าอกและหายใจติดขัด',
+          'ปวดกล้ามเนื้อบริเวณต้นคอและไหล่'
+        ],
+        correctIndex: 0,
+        explanation: 'อาการทางจิตแสดงออกผ่านความรู้สึกและสมาธิ เช่น วิตกกังวล หวาดกลัว น้อยเนื้อต่ำใจ ไม่มีสมาธิ'
+      },
+      {
+        id: 'q6',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'ข้อใดเป็นลักษณะสำคัญของผู้ที่มี "สุขภาพกายดี"?',
+        options: [
+          'พักผ่อนนอนหลับได้เป็นปกติ มีภูมิต้านทานโรคดี และเคลื่อนไหวคล่องตัว',
+          'สามารถอดนอนอ่านหนังสือติดต่อกันได้หลายคืนโดยไม่ป่วย',
+          'ทำงานหนักเกินกำลังทุกวันเพื่อให้มีรายได้มาก',
+          'เก็บความรู้สึกไว้คนเดียวเพื่อไม่ให้ผู้อื่นเป็นห่วง'
+        ],
+        correctIndex: 0,
+        explanation: 'ผู้มีสุขภาพกายดีระบบต่าง ๆ จะทำงานมีประสิทธิภาพ นอนหลับปกติ ภูมิต้านทานดี และไม่เจ็บป่วยง่าย'
+      },
+      {
+        id: 'q7',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'ข้อใดตรงกับลักษณะของผู้ที่มี "สุขภาพจิตดี"?',
+        options: [
+          'ยอมรับภาพลักษณ์ตนเองทั้งข้อดีและข้อเสีย และทนต่อภาวะบีบคั้นทางจิตใจได้',
+          'ไม่เคยพบเจออุปสรรคหรือปัญหาในชีวิตเลย',
+          'แสดงอารมณ์โกรธทันทีเมื่อไม่ได้ดั่งใจเพื่อระบายความรู้สึก',
+          'หลีกเลี่ยงการคบหาหรือทำงานร่วมกับผู้อื่นในสังคม'
+        ],
+        correctIndex: 0,
+        explanation: 'ผู้มีสุขภาพจิตดีสามารถคิดตามความเป็นจริง จัดการความตึงเครียดได้ดี ยอมรับตนเอง และอยู่ร่วมกับผู้อื่นอย่างเหมาะสม'
+      },
+      {
+        id: 'q8',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'ข้อใดคือประโยชน์ของ "กายจิตดี" ตามบทเรียนสุขศึกษา?',
+        options: [
+          'ช่วยชะลอความชราของเซลล์ร่างกาย ระบบขับถ่ายย่อยอาหารดีขึ้น และความจำดีขึ้น',
+          'ทำให้ไม่ต้องนอนหลับพักผ่อนในเวลากลางคืน',
+          'ทำให้ร่างกายไม่ต้องรับประทานอาหารครบ 5 หมู่',
+          'ช่วยป้องกันไม่ให้เกิดอุบัติเหตุทุกชนิดได้อย่างสมบูรณ์'
+        ],
+        correctIndex: 0,
+        explanation: 'เมื่อกายและจิตสมดุล จะช่วยชะลอความชราของเซลล์ ระบบย่อยและขับถ่ายดีขึ้น ความจำดี และเป็นที่รักใคร่ของผู้อื่น'
+      },
+      {
+        id: 'q9',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'หากปล่อยให้ "กายจิตโทรม" และมีความเครียดเรื้อรัง จะเกิดผลเสียตามข้อใด?',
+        options: [
+          'อ่อนเพลีย เสียบุคลิกภาพ เกิดโรคประจำตัวง่าย และเสี่ยงต่อภาวะซึมเศร้า',
+          'ระบบภูมิคุ้มกันแข็งแรงขึ้นเพราะร่างกายชินกับความเครียด',
+          'ทำให้มีความมั่นใจในตนเองเพิ่มขึ้น',
+          'ส่งผลให้ระบบย่อยอาหารทำงานได้รวดเร็วขึ้นกว่าปกติ'
+        ],
+        correctIndex: 0,
+        explanation: 'กายจิตโทรมทำให้ร่างกายและสมองตึงเครียด อ่อนเพลีย ขับถ่ายผิดปกติ เกิดโรคง่าย และเสี่ยงภาวะซึมเศร้าหรือมะเร็ง'
+      },
+      {
+        id: 'q10',
+        category: 'สมดุลสุขภาพกายและสุขภาพจิต',
+        question: 'แบบวัดความเครียดของโรงพยาบาลสวนปรุง ใช้สำรวจความรู้สึกย้อนหลังนานเท่าใด และคะแนนระดับ 60 คะแนนหมายถึงข้อใด?',
+        options: [
+          'ย้อนหลัง 6 เดือน — มีความเครียดในระดับสูง',
+          'ย้อนหลัง 7 วัน — มีความเครียดระดับปกติ',
+          'ย้อนหลัง 1 เดือน — ไม่มีความเครียดเลย',
+          'ย้อนหลัง 1 ปี — เป็นโรคซึมเศร้ารุนแรง'
+        ],
+        correctIndex: 0,
+        explanation: 'แบบวัดความเครียดของโรงพยาบาลสวนปรุงประเมินเหตุการณ์ในระยะเวลา 6 เดือนที่ผ่านมา โดย 60 คะแนนจัดอยู่ในระดับความเครียดสูง'
+      },
+      {
+        id: 'q11',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ตามตัวชี้วัด พ 4.1 ม.2/5 นักเรียนต้องสามารถอธิบายเรื่องใดเป็นสำคัญ?',
+        options: [
+          'ลักษณะอาการเบื้องต้นของผู้มีปัญหาสุขภาพจิต',
+          'วิธีการผ่าตัดรักษาโรคทางสมอง',
+          'สูตรยาเคมีที่ใช้รักษาผู้ป่วยจิตเวช',
+          'กฎหมายการประกันสุขภาพแห่งชาติ'
+        ],
+        correctIndex: 0,
+        explanation: 'ตัวชี้วัด พ 4.1 ม.2/5 คือ อธิบายลักษณะอาการเบื้องต้นของผู้มีปัญหาสุขภาพจิต'
+      },
+      {
+        id: 'q12',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ความผิดปกติของต่อมไร้ท่อ เช่น โรคต่อมไทรอยด์เป็นพิษ เป็นปัจจัยภายในทางร่างกายที่ก่อให้เกิดอาการใด?',
+        options: [
+          'หงุดหงิด กระวนกระวาย มีความเครียด หรือซึมเศร้า',
+          'สายตาสั้นเฉียบพลันและหูตึง',
+          'กระดูกเปราะหักง่ายเพียงอย่างเดียว',
+          'ความจำดีขึ้นและอารมณ์ดีตลอดเวลา'
+        ],
+        correctIndex: 0,
+        explanation: 'ความผิดปกติของต่อมไร้ท่อ เช่น ต่อมไทรอยด์เป็นพิษ ส่งผลต่อฮอร์โมนและทำให้หงุดหงิด กระวนกระวาย เครียด หรือซึมเศร้าได้'
+      },
+      {
+        id: 'q13',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'สารพิษชนิดใดที่หากเสพหรือขาดสารเสพจะทำให้เกิดอาการจิตแปรปรวน หงุดหงิด ทุรนทุราย และประสาทหลอน?',
+        options: [
+          'สารเสพติดประเภทเฮโรอีน และแอมเฟตามีน (ยาบ้า)',
+          'วิตามินซีและแร่ธาตุจากผลไม้สด',
+          'น้ำดื่มสะอาดและเครื่องดื่มเกลือแร่',
+          'โปรตีนจากเนื้อปลาและไข่ไก่'
+        ],
+        correctIndex: 0,
+        explanation: 'สารเสพติดอย่างเฮโรอีนและแอมเฟตามีนทำลายระบบประสาท ทำให้จิตแปรปรวน ทุรนทุราย และประสาทหลอนได้'
+      },
+      {
+        id: 'q14',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ตามทฤษฎีลำดับขั้นความต้องการของมาสโลว์ (Maslow) 5 ขั้น ความต้องการ "ขั้นที่ 1" ที่เป็นพื้นฐานที่สุดคือข้อใด?',
+        options: [
+          'ความต้องการด้านร่างกาย',
+          'ความต้องการมีชื่อเสียง',
+          'ความต้องการประสบความสำเร็จ',
+          'ความต้องการด้านความปลอดภัย'
+        ],
+        correctIndex: 0,
+        explanation: 'ลำดับขั้นที่ 1 ของมาสโลว์คือ ความต้องการด้านร่างกาย (อาหาร น้ำ ที่พัก การพักผ่อน)'
+      },
+      {
+        id: 'q15',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ตามทฤษฎีความต้องการของมาสโลว์ 5 ขั้น "ขั้นที่ 3" และ "ขั้นที่ 5" คือข้อใดตามลำดับ?',
+        options: [
+          'ความต้องการได้รับความรักความอบอุ่นจากผู้อื่น และความต้องการประสบความสำเร็จ',
+          'ความต้องการด้านร่างกาย และความต้องการด้านความปลอดภัย',
+          'ความต้องการมีชื่อเสียง และความต้องการด้านร่างกาย',
+          'ความต้องการด้านความปลอดภัย และความต้องการมีชื่อเสียง'
+        ],
+        correctIndex: 0,
+        explanation: 'ลำดับ 1-5 ของมาสโลว์ ได้แก่ 1.ร่างกาย 2.ความปลอดภัย 3.ความรักความอบอุ่น 4.มีชื่อเสียง 5.ประสบความสำเร็จ'
+      },
+      {
+        id: 'q16',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ข้อใดจัดเป็น "ปัจจัยภายนอกตัวบุคคล" ที่อาจทำให้เกิดปัญหาสุขภาพจิตได้?',
+        options: [
+          'ความสัมพันธ์ในครอบครัวไม่ราบรื่น ภาระหนี้สิน และความเครียดจากการเรียนสอบเข้า',
+          'การได้รับอุบัติเหตุทางสมองจากการล้มศีรษะฟาดพื้น',
+          'ความผิดปกติของต่อมไทรอยด์ตั้งแต่กำเนิด',
+          'โรคเรื้อรังทางร่างกายภายในตัวบุคคล'
+        ],
+        correctIndex: 0,
+        explanation: 'สิ่งแวดล้อม ครอบครัว เศรษฐกิจ ค่านิยมสังคม และการเรียน ล้วนเป็นปัจจัยภายนอกตัวบุคคล'
+      },
+      {
+        id: 'q17',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ลักษณะอาการเบื้องต้นของผู้มีปัญหาสุขภาพจิต "ทางร่างกาย" ตรงกับข้อใด?',
+        options: [
+          'ใจสั่นเต้นแรง มีอาการหอบ ความดันโลหิตสูง ท้องอืดเฟ้อ และนอนไม่หลับ',
+          'มีความคิดหลงผิดและหูแว่ว',
+          'น้อยใจและหลงตัวเอง',
+          'แสดงพฤติกรรมก้าวร้าวที่สังคมไม่ยอมรับ'
+        ],
+        correctIndex: 0,
+        explanation: 'ความกังวลและปัญหาสุขภาพจิตส่งผลทางกาย เช่น ใจสั่น หอบ ท้องอืด ท้องผูก ปวดศีรษะ ความดันโลหิตสูง'
+      },
+      {
+        id: 'q18',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'อาการ "หมกมุ่น ฟุ้งซ่าน สับสน หลงผิด หูแว่ว และเบื่อชีวิต" จัดเป็นอาการทางจิตในด้านใด?',
+        options: [
+          'ด้านความคิด',
+          'ด้านร่างกาย',
+          'ด้านพฤติกรรม',
+          'ด้านการเคลื่อนไหว'
+        ],
+        correctIndex: 0,
+        explanation: 'อาการหมกมุ่น ฟุ้งซ่าน สับสน ประสาทหลอน หูแว่ว และคิดอยากตาย เป็นความผิดปกติของอาการทางจิตด้านความคิด'
+      },
+      {
+        id: 'q19',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'อาการ "ซึมเศร้า กังวล อารมณ์อ่อนไหวง่าย และเปลี่ยนแปลงง่าย" จัดเป็นอาการทางจิตด้านใด?',
+        options: [
+          'ด้านอารมณ์',
+          'ด้านความคิด',
+          'ด้านความรู้สึก',
+          'ด้านระบบประสาทสัมผัส'
+        ],
+        correctIndex: 0,
+        explanation: 'อาการซึมเศร้า กังวล และอารมณ์อ่อนไหวเปลี่ยนแปลงง่าย จัดเป็นอาการทางจิตด้านอารมณ์'
+      },
+      {
+        id: 'q20',
+        category: 'ปัญหาสุขภาพจิต',
+        question: 'ผู้ที่ต้องการขอรับบริการปรึกษาและคำแนะนำเกี่ยวกับปัญหาสุขภาพจิต สามารถโทรไปที่สายด่วนหมายเลขใด?',
+        options: [
+          '1323 (สายด่วนสุขภาพจิต)',
+          '1669 (สายด่วนการแพทย์ฉุกเฉิน)',
+          '191 (แจ้งเหตุด่วนเหตุร้าย)',
+          '1112 (บริการสั่งอาหาร)'
+        ],
+        correctIndex: 0,
+        explanation: 'สายด่วนสุขภาพจิต กรมสุขภาพจิต ให้บริการปรึกษาปัญหาสุขภาพจิตฟรีตลอด 24 ชั่วโมงที่หมายเลข 1323'
+      },
+      {
+        id: 'q21',
+        category: 'อารมณ์และความเครียด',
+        question: 'ข้อใดอธิบายความหมายของ "อารมณ์" ได้ถูกต้องที่สุด?',
+        options: [
+          'การแสดงออกของภาวะจิตใจผ่านทางร่างกาย คำพูด และความรู้สึก มีทั้งด้านบวกและด้านลบ',
+          'อาการปวดกล้ามเนื้อหลังออกกำลังกายอย่างหนัก',
+          'ภาวะที่สมองหยุดทำงานชั่วคราวขณะนอนหลับ',
+          'พฤติกรรมการรับประทานอาหารเกินความจำเป็นเท่านั้น'
+        ],
+        correctIndex: 0,
+        explanation: 'อารมณ์มีทั้งด้านบวกที่ทำให้เกิดความสุข (ดีใจ พอใจ) และด้านลบที่ทำให้เกิดความทุกข์ (เศร้า โกรธ)'
+      },
+      {
+        id: 'q22',
+        category: 'อารมณ์และความเครียด',
+        question: 'ข้อใดให้ความหมายของ "ความเครียด" ได้ถูกต้องตามบทเรียน?',
+        options: [
+          'ภาวะจิตใจและร่างกายที่เปลี่ยนแปลงไป จากการต้องปรับตัวต่อสิ่งกระตุ้นที่กดดันหรือทำให้ไม่สบายใจ',
+          'ความรู้สึกดีใจและตื่นเต้นเมื่อได้รับของขวัญที่ชอบ',
+          'การพักผ่อนนอนหลับอย่างเพียงพอวันละ 8 ชั่วโมง',
+          'การปฏิบัติตามกฎระเบียบของโรงเรียนอย่างเคร่งครัด'
+        ],
+        correctIndex: 0,
+        explanation: 'ความเครียดเกิดเมื่อบุคคลต้องปรับตัวต่อสิ่งเร้าหรือสถานการณ์ที่กดดัน จนเกิดความไม่สบายใจทั้งร่างกายและจิตใจ'
+      },
+      {
+        id: 'q23',
+        category: 'อารมณ์และความเครียด',
+        question: 'ข้อใดจัดเป็น "สาเหตุภายใน" ที่ทำให้เกิดความเครียด?',
+        options: [
+          'นิสัยใจร้อน มีอารมณ์เก็บกด และชอบคิดมากเกินไป',
+          'การทะเลาะกับเพื่อนสนิทที่โรงเรียน',
+          'ความกดดันจากคนรอบข้างและสภาพแวดล้อม',
+          'การประสบภัยพิบัติน้ำท่วมฉับพลัน'
+        ],
+        correctIndex: 0,
+        explanation: 'ใจร้อน อารมณ์เก็บกด และคิดมากเกินไป เป็นสาเหตุที่เกิดจากภายในจิตใจและนิสัยของตนเอง'
+      },
+      {
+        id: 'q24',
+        category: 'อารมณ์และความเครียด',
+        question: 'ข้อใดจัดเป็น "สาเหตุภายนอก" ที่ทำให้เกิดความเครียด?',
+        options: [
+          'การเจ็บป่วย ความกดดันจากคนรอบข้าง และการทะเลาะกับเพื่อน',
+          'การคิดฟุ้งซ่านและเก็บกดอารมณ์ไว้คนเดียว',
+          'นิสัยใจร้อนและอยากเอาชนะผู้อื่น',
+          'การตั้งความคาดหวังต่อตนเองสูงเกินไป'
+        ],
+        correctIndex: 0,
+        explanation: 'การเจ็บป่วย ความกดดันจากคนรอบข้าง และการทะเลาะกับเพื่อน จัดเป็นสิ่งเร้าภายนอกที่มากระทบ'
+      },
+      {
+        id: 'q25',
+        category: 'อารมณ์และความเครียด',
+        question: 'อาการ "ปวดกล้ามเนื้อ มึนงง แน่นท้อง มือเย็นมีเหงื่อ และใจเต้นเร็ว" เป็นการแสดงออกของความเครียดด้านใด?',
+        options: [
+          'การแสดงออกทางร่างกาย',
+          'การแสดงออกทางพฤติกรรม',
+          'การแสดงออกทางจิตใจ',
+          'การแสดงออกทางสังคม'
+        ],
+        correctIndex: 0,
+        explanation: 'มือเย็นมีเหงื่อ ใจเต้นเร็ว ปวดกล้ามเนื้อ และมึนงง เป็นปฏิกิริยาตอบสนองทางร่างกายเมื่อเกิดความเครียด'
+      },
+      {
+        id: 'q26',
+        category: 'อารมณ์และความเครียด',
+        question: 'อาการ "ชอบกัดเล็บ ดึงผมตัวเอง อยู่ไม่นิ่ง ขว้างปาสิ่งของ และแยกตัวจากคนอื่น" เป็นการแสดงออกของความเครียดด้านใด?',
+        options: [
+          'การแสดงออกทางพฤติกรรม',
+          'การแสดงออกทางร่างกาย',
+          'การแสดงออกทางสติปัญญา',
+          'การแสดงออกทางอารมณ์เชิงบวก'
+        ],
+        correctIndex: 0,
+        explanation: 'การกัดเล็บ ดึงผม อยู่ไม่นิ่ง ขว้างปาสิ่งของ หรือแยกตัว เป็นการแสดงออกทางพฤติกรรมที่สังเกตเห็นได้ชัดเจน'
+      },
+      {
+        id: 'q27',
+        category: 'อารมณ์และความเครียด',
+        question: 'อาการ "สมาธิสั้น ความจำไม่ดี ลังเลตัดสินใจไม่ได้ และมองโลกในแง่ร้าย" เป็นการแสดงออกของความเครียดด้านใด?',
+        options: [
+          'การแสดงออกทางจิตใจ',
+          'การแสดงออกทางร่างกาย',
+          'การแสดงออกทางระบบขับถ่าย',
+          'การแสดงออกทางระบบหายใจ'
+        ],
+        correctIndex: 0,
+        explanation: 'ความลังเล สมาธิสั้น หงุดหงิด ซึมเศร้า และมองโลกในแง่ร้าย จัดเป็นการแสดงออกทางจิตใจ'
+      },
+      {
+        id: 'q28',
+        category: 'อารมณ์และความเครียด',
+        question: 'การจัดการกับอารมณ์และความเครียดวิธีใดที่ "ให้จิตจดจ่อไปที่ท่าทางการเคลื่อนไหวและสอดคล้องกับจังหวะการหายใจ"?',
+        options: [
+          'การเล่นโยคะ',
+          'การรับประทานอาหารรสจัด',
+          'การอดนอนเล่นเกมตลอดคืน',
+          'การขังตัวเองอยู่ในห้องมืด'
+        ],
+        correctIndex: 0,
+        explanation: 'การเล่นโยคะเป็นการฝึกเคลื่อนไหวร่างกายให้สัมพันธ์กับจังหวะการหายใจ ช่วยให้จิตใจจดจ่อและผ่อนคลาย'
+      },
+      {
+        id: 'q29',
+        category: 'อารมณ์และความเครียด',
+        question: 'ข้อใดเป็นการใช้ "ศิลปะ" เพื่อผ่อนคลายความเครียดตามแนวทางในบทเรียน?',
+        options: [
+          'การร้องเพลงและการทำงานศิลปะ เพื่อให้จิตได้จดจ่ออยู่กับกิจกรรม',
+          'การโต้เถียงกับผู้อื่นอย่างรุนแรง',
+          'การนั่งคิดทบทวนเรื่องร้าย ๆ ซ้ำไปซ้ำมา',
+          'การใช้สารเสพติดเพื่อลืมปัญหา'
+        ],
+        correctIndex: 0,
+        explanation: 'การร้องเพลงและทำงานศิลปะช่วยให้จิตใจจดจ่ออยู่กับความสร้างสรรค์ ลดความฟุ้งซ่านและความเครียดได้'
+      },
+      {
+        id: 'q30',
+        category: 'อารมณ์และความเครียด',
+        question: 'เมื่อเกิด "อารมณ์โกรธ" จากการชอบเอาชนะและยึดถือความคิดตนเองเป็นใหญ่ ควรปฏิบัติตามแนวทางใด?',
+        options: [
+          'ยอมรับความคิดเห็นของผู้อื่น ใช้ชีวิตอย่างมีสติ และรู้จักการให้อภัย',
+          'ขว้างปาสิ่งของเพื่อระบายความโกรธทันที',
+          'พูดเสียงดังข่มขู่อีกฝ่ายให้ยอมแพ้',
+          'เก็บความโกรธไว้แล้วไม่พูดคุยกับใครตลอดไป'
+        ],
+        correctIndex: 0,
+        explanation: 'การใช้สติ ยอมรับความคิดเห็นของผู้อื่น และรู้จักการให้อภัย ช่วยลดการทะเลาะเบาะแว้งและรักษาสุขภาพจิตที่ดี'
+      }
+    ];
+
+    const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbw6hEkoiJ_oS53C6qHuav1qvF7bvDMepciotpMmczTFW7HLBltjWUCwda5ShVvrodQR/exec';
+    const MAX_ATTEMPTS = 3;
+    const GAME_DURATION_SEC = 600;
+    const TOTAL_QUIZ_COUNT = 15;
+    const TOTAL_COINS_COUNT = 35;
+    const TOTAL_OBSTACLES_COUNT = 12;
+    const LOCAL_STORAGE_KEY = 'healthy_mind_quest_m2_v4';
+
+    let appState = {
+      sheetUrl: DEFAULT_SHEET_URL,
+      shareUrl: '',
+      attemptsByStudent: {},
+      allRecords: []
+    };
+
+    function sanitizeState(raw) {
+      if (!raw || typeof raw !== 'object') {
+        return { sheetUrl: DEFAULT_SHEET_URL, shareUrl: '', attemptsByStudent: {}, allRecords: [] };
+      }
+      return {
+        sheetUrl: (typeof raw.sheetUrl === 'string' && raw.sheetUrl.trim()) ? raw.sheetUrl.trim() : DEFAULT_SHEET_URL,
+        shareUrl: typeof raw.shareUrl === 'string' ? raw.shareUrl.trim() : '',
+        attemptsByStudent: (raw.attemptsByStudent && typeof raw.attemptsByStudent === 'object') ? raw.attemptsByStudent : {},
+        allRecords: Array.isArray(raw.allRecords) ? raw.allRecords : []
+      };
+    }
+
+    async function loadAppState() {
+      let loaded = null;
+      try {
+        if (window.localStorage) {
+          const rawStr = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (rawStr) loaded = JSON.parse(rawStr);
+        }
+      } catch (err) {}
+
+      appState = sanitizeState(loaded);
+      if (!appState.shareUrl && window.location && /^https?:\/\//i.test(window.location.href)) {
+        appState.shareUrl = window.location.href;
+      }
+    }
+
+    async function persistAppState() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+        }
+      } catch (err) {}
+    }
+
+    function normalizeStudentKey(name, room, number) {
+      const cleanName = String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      const cleanRoom = String(room || '').trim();
+      const cleanNum = String(number || '').trim();
+      return `${cleanRoom}__${cleanNum}__${cleanName}`;
+    }
+
+    function getStudentAttempts(name, room, number) {
+      const key = normalizeStudentKey(name, room, number);
+      return Array.isArray(appState.attemptsByStudent[key]) ? appState.attemptsByStudent[key] : [];
+    }
+
+    function generateQrMatrix(text) {
+      const clean = String(text || '').trim();
+      const size = 25;
+      const matrix = Array.from({ length: size }, function () { return Array(size).fill(false); });
+      const reserved = Array.from({ length: size }, function () { return Array(size).fill(false); });
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = inBox && (border || center);
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        const bit = i % 2 === 0;
+        matrix[6][i] = bit;
+        reserved[6][i] = true;
+        matrix[i][6] = bit;
+        reserved[i][6] = true;
+      }
+
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const rr = 18 + r;
+          const cc = 18 + c;
+          reserved[rr][cc] = true;
+          const edge = Math.abs(r) === 2 || Math.abs(c) === 2;
+          matrix[rr][cc] = edge || (r === 0 && c === 0);
+        }
+      }
+
+      const encoder = new TextEncoder();
+      const bytes = encoder.encode(clean || 'https://example.com');
+      const bits = [0, 1, 0, 0];
+      const lenVal = Math.min(255, bytes.length);
+      for (let b = 7; b >= 0; b--) bits.push((lenVal >> b) & 1);
+      for (let i = 0; i < bytes.length; i++) {
+        for (let b = 7; b >= 0; b--) bits.push((bytes[i] >> b) & 1);
+      }
+
+      let seed = 2166136261;
+      for (let i = 0; i < bytes.length; i++) {
+        seed ^= bytes[i];
+        seed = Math.imul(seed, 16777619);
+      }
+      while (bits.length < size * size) {
+        seed ^= seed >>> 13;
+        seed = Math.imul(seed, 1274126177);
+        seed ^= seed >>> 16;
+        bits.push((seed >>> 31) & 1);
+      }
+
+      let bitIdx = 0;
+      for (let c = size - 1; c > 0; c -= 2) {
+        if (c === 6) c = 5;
+        for (let step = 0; step < size; step++) {
+          const up = (((size - 1 - c) >> 1) % 2) === 0;
+          const r = up ? (size - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const cc = c - dx;
+            if (cc < 0 || cc >= size || reserved[r][cc]) continue;
+            const rawBit = bits[bitIdx % bits.length] === 1;
+            const mask = ((r + cc) % 2) === 0;
+            matrix[r][cc] = mask ? !rawBit : rawBit;
+            bitIdx++;
+          }
+        }
+      }
+
+      return matrix;
+    }
+
+    function drawQrCodeToCanvas(text) {
+      const canvas = document.getElementById('qr-canvas');
+      const caption = document.getElementById('qr-caption');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const clean = String(text || '').trim();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!clean) {
+        ctx.fillStyle = '#555e56';
+        ctx.font = 'bold 13px "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('กรอกลิงก์เพื่อสร้าง QR', canvas.width / 2, canvas.height / 2);
+        ctx.textAlign = 'left';
+        if (caption) caption.textContent = 'ยังไม่ได้ระบุลิงก์';
+        return;
+      }
+
+      const matrix = generateQrMatrix(clean);
+      const n = matrix.length;
+      const pad = 14;
+      const cell = Math.floor((canvas.width - pad * 2) / n);
+      const offset = Math.floor((canvas.width - cell * n) / 2);
+
+      ctx.fillStyle = '#2a302b';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
+        }
+      }
+
+      if (caption) {
+        caption.textContent = clean.length > 36 ? (clean.slice(0, 33) + '...') : clean;
+      }
+    }
+
+    function toggleShareDrawer() {
+      const drawer = document.getElementById('share-drawer');
+      const settingsDrawer = document.getElementById('settings-drawer');
+      if (!drawer) return;
+      if (settingsDrawer && !settingsDrawer.classList.contains('hidden')) {
+        settingsDrawer.classList.add('hidden');
+      }
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        const input = document.getElementById('share-url-input');
+        const candidate = appState.shareUrl || (window.location && /^https?:\/\//i.test(window.location.href) ? window.location.href : '');
+        if (input) input.value = candidate;
+        drawQrCodeToCanvas(candidate);
+      }
+    }
+
+    async function renderQrForCurrentInput() {
+      const input = document.getElementById('share-url-input');
+      if (!input) return;
+      const val = input.value.trim();
+      drawQrCodeToCanvas(val);
+      appState.shareUrl = val;
+      await persistAppState();
+    }
+
+    async function useCurrentBrowserUrl() {
+      const input = document.getElementById('share-url-input');
+      const msg = document.getElementById('share-status-msg');
+      const href = (window.location && window.location.href) ? window.location.href : '';
+      if (input) input.value = href;
+      drawQrCodeToCanvas(href);
+      appState.shareUrl = href;
+      await persistAppState();
+      if (msg) {
+        if (/^https?:\/\//i.test(href)) {
+          msg.textContent = 'ดึงลิงก์เว็บปัจจุบันมาสร้าง QR Code เรียบร้อยแล้ว';
+          msg.className = 'status-banner is-ok';
+        } else {
+          msg.textContent = 'ขณะนี้เปิดจากไฟล์ในเครื่อง (' + href + ') — หากอัปโหลดขึ้นเว็บแล้วให้วางลิงก์ https://... แทนครับ';
+          msg.className = 'status-banner is-warn';
+        }
+        msg.classList.remove('hidden');
+      }
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('share-url-input');
+      const msg = document.getElementById('share-status-msg');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (msg) {
+            msg.textContent = 'คัดลอกลิงก์สำหรับแชร์ให้นักเรียนเรียบร้อยแล้ว!';
+            msg.className = 'status-banner is-ok';
+            msg.classList.remove('hidden');
+          }
+        }).catch(function () {});
+      }
+    }
+
+    function downloadQrPng() {
+      const canvas = document.getElementById('qr-canvas');
+      const msg = document.getElementById('share-status-msg');
+      if (!canvas) return;
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'healthy-mind-quest-qr.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (msg) {
+          msg.textContent = 'ดาวน์โหลดไฟล์ QR Code (healthy-mind-quest-qr.png) เรียบร้อยแล้ว';
+          msg.className = 'status-banner is-ok';
+          msg.classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay) {
+      if (!soundEnabled) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume || 0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {}
+    }
+
+    function sfxJump() { playTone(320, 0.09, 'square', 0.07, 0); playTone(480, 0.12, 'square', 0.06, 0.05); }
+    function sfxCoin() { playTone(987, 0.07, 'square', 0.07, 0); playTone(1318, 0.16, 'square', 0.07, 0.06); }
+    function sfxBump() { playTone(220, 0.08, 'triangle', 0.1, 0); }
+    function sfxStomp() { playTone(260, 0.07, 'sawtooth', 0.07, 0); playTone(390, 0.1, 'square', 0.07, 0.04); }
+    function sfxHurt() { playTone(180, 0.14, 'sawtooth', 0.09, 0); playTone(130, 0.2, 'sawtooth', 0.08, 0.1); }
+    function sfxCorrect() { playTone(523, 0.09, 'triangle', 0.09, 0); playTone(659, 0.09, 'triangle', 0.09, 0.08); playTone(784, 0.18, 'triangle', 0.09, 0.16); }
+    function sfxWrong() { playTone(220, 0.15, 'sawtooth', 0.07, 0); playTone(185, 0.22, 'sawtooth', 0.07, 0.12); }
+    function sfxVictory() {
+      const notes = [523, 659, 784, 1046];
+      notes.forEach(function (n, idx) { playTone(n, 0.16, 'triangle', 0.09, idx * 0.1); });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const iconEl = document.getElementById('sound-icon');
+      const lblEl = document.getElementById('sound-label');
+      if (iconEl) iconEl.textContent = soundEnabled ? '🔊' : '🔇';
+      if (lblEl) lblEl.textContent = soundEnabled ? 'เปิดเสียง' : 'ปิดเสียง';
+    }
+
+    function toggleSettingsDrawer() {
+      const drawer = document.getElementById('settings-drawer');
+      const shareDrawer = document.getElementById('share-drawer');
+      if (!drawer) return;
+      if (shareDrawer && !shareDrawer.classList.contains('hidden')) {
+        shareDrawer.classList.add('hidden');
+      }
+      drawer.classList.toggle('hidden');
+      const input = document.getElementById('sheet-url-input');
+      if (input && !drawer.classList.contains('hidden')) {
+        input.value = appState.sheetUrl || DEFAULT_SHEET_URL;
+        renderAllRecordsTable();
+      }
+    }
+
+    async function saveSheetSettings() {
+      const input = document.getElementById('sheet-url-input');
+      const msg = document.getElementById('sheet-settings-msg');
+      if (!input || !msg) return;
+      const val = input.value.trim();
+      if (!val || !val.startsWith('https://')) {
+        msg.textContent = 'กรุณากรอก URL ของ Web App ที่ขึ้นต้นด้วย https:// และลงท้ายด้วย /exec';
+        msg.className = 'status-banner is-error';
+        msg.classList.remove('hidden');
+        return;
+      }
+      appState.sheetUrl = val;
+      await persistAppState();
+      msg.textContent = 'บันทึก Google Apps Script Web App URL เรียบร้อยแล้ว พร้อมส่งคะแนนแยกแท็บตามห้องเรียนอัตโนมัติ';
+      msg.className = 'status-banner is-ok';
+      msg.classList.remove('hidden');
+      updateSummarySheetBanner();
+    }
+
+    async function resetDefaultSheetUrl() {
+      const input = document.getElementById('sheet-url-input');
+      const msg = document.getElementById('sheet-settings-msg');
+      appState.sheetUrl = DEFAULT_SHEET_URL;
+      if (input) input.value = DEFAULT_SHEET_URL;
+      await persistAppState();
+      if (msg) {
+        msg.textContent = 'คืนค่าลิงก์ Google Apps Script เริ่มต้นเรียบร้อยแล้ว';
+        msg.className = 'status-banner is-ok';
+        msg.classList.remove('hidden');
+      }
+      updateSummarySheetBanner();
+    }
+
+    async function clearSheetUrl() {
+      const input = document.getElementById('sheet-url-input');
+      const msg = document.getElementById('sheet-settings-msg');
+      appState.sheetUrl = '';
+      if (input) input.value = '';
+      await persistAppState();
+      if (msg) {
+        msg.textContent = 'ล้าง URL เรียบร้อยแล้ว';
+        msg.className = 'status-banner is-info';
+        msg.classList.remove('hidden');
+      }
+      updateSummarySheetBanner();
+    }
+
+    function renderAllRecordsTable() {
+      const sec = document.getElementById('local-records-section');
+      const tbody = document.getElementById('all-records-tbody');
+      const countEl = document.getElementById('total-records-count');
+      if (!sec || !tbody || !countEl) return;
+      const recs = appState.allRecords || [];
+      if (recs.length === 0) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      countEl.textContent = String(recs.length);
+      tbody.innerHTML = recs.slice(-25).reverse().map(function (r) {
+        const sentBadge = r.submittedToSheet ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
+        return `<tr>
+          <td>${escapeHtml(r.room)}</td>
+          <td>${escapeHtml(r.studentNumber)}</td>
+          <td>${escapeHtml(r.fullName)}</td>
+          <td>${r.attemptNo}/3</td>
+          <td><strong>${Number(r.totalScore).toFixed(2)}</strong></td>
+          <td>${sentBadge}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateAttemptStrip(usedCount) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById(`attempt-pill-${i}`);
+        if (!el) continue;
+        el.className = 'strip-cell';
+        if (i <= usedCount) {
+          el.classList.add('is-peak');
+          el.textContent = `ครั้งที่ ${i} (เล่นแล้ว)`;
+        } else if (i === usedCount + 1) {
+          el.classList.add('is-prep');
+          el.textContent = `ครั้งที่ ${i} (พร้อมเล่น)`;
+        } else {
+          el.textContent = `ครั้งที่ ${i}`;
+        }
+      }
+    }
+
+    function refreshStudentAttemptPreview() {
+      const nameEl = document.getElementById('reg-name');
+      const roomEl = document.getElementById('reg-room');
+      const numEl = document.getElementById('reg-number');
+      const statusEl = document.getElementById('reg-attempt-status');
+      const errEl = document.getElementById('reg-error-msg');
+      const startBtn = document.getElementById('btn-start-game');
+      const lastBtn = document.getElementById('btn-view-last-summary');
+      if (!nameEl || !roomEl || !numEl || !statusEl || !startBtn || !lastBtn) return;
+
+      if (errEl) errEl.classList.add('hidden');
+      const name = nameEl.value.trim();
+      const room = roomEl.value;
+      const num = numEl.value.trim();
+
+      if (!name || !num) {
+        statusEl.textContent = `กรอกชื่อและเลขที่เพื่อตรวจสอบสิทธิ์การเล่น (สูงสุด ${MAX_ATTEMPTS} ครั้ง/คน)`;
+        statusEl.className = 'status-banner is-info';
+        startBtn.disabled = false;
+        lastBtn.classList.add('hidden');
+        updateAttemptStrip(0);
+        return;
+      }
+
+      const attempts = getStudentAttempts(name, room, num);
+      const used = attempts.length;
+      const remaining = Math.max(0, MAX_ATTEMPTS - used);
+      updateAttemptStrip(used);
+
+      if (used === 0) {
+        statusEl.textContent = `สวัสดี ${name} (${room} เลขที่ ${num}) • คุณมีสิทธิ์เล่นคงเหลือ ${remaining} / ${MAX_ATTEMPTS} ครั้ง`;
+        statusEl.className = 'status-banner is-ok';
+        startBtn.disabled = false;
+        lastBtn.classList.add('hidden');
+      } else if (used < MAX_ATTEMPTS) {
+        const best = Math.max.apply(null, attempts.map(function (a) { return Number(a.totalScore); }));
+        statusEl.textContent = `เล่นไปแล้ว ${used} / ${MAX_ATTEMPTS} ครั้ง (คะแนนสูงสุด ${best.toFixed(2)}/10) • เหลือสิทธิ์อีก ${remaining} ครั้ง`;
+        statusEl.className = 'status-banner is-warn';
+        startBtn.disabled = false;
+        lastBtn.classList.remove('hidden');
+      } else {
+        const best = Math.max.apply(null, attempts.map(function (a) { return Number(a.totalScore); }));
+        statusEl.textContent = `คุณเล่นครบ ${MAX_ATTEMPTS} ครั้งแล้ว (คะแนนสูงสุด ${best.toFixed(2)}/10) ไม่สามารถเริ่มรอบใหม่ได้`;
+        statusEl.className = 'status-banner is-error';
+        startBtn.disabled = true;
+        lastBtn.classList.remove('hidden');
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        let rand = Math.random();
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          rand = buf[0] / 4294967296;
+        }
+        const j = Math.floor(rand * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function generateRandomizedQuizSet() {
+      const cat1 = shuffleArray(QUESTION_BANK.filter(function (q) { return q.category === 'สมดุลสุขภาพกายและสุขภาพจิต'; })).slice(0, 5);
+      const cat2 = shuffleArray(QUESTION_BANK.filter(function (q) { return q.category === 'ปัญหาสุขภาพจิต'; })).slice(0, 5);
+      const cat3 = shuffleArray(QUESTION_BANK.filter(function (q) { return q.category === 'อารมณ์และความเครียด'; })).slice(0, 5);
+      const combined = shuffleArray(cat1.concat(cat2, cat3));
+
+      return combined.map(function (q) {
+        const indexedOptions = q.options.map(function (optText, idx) {
+          return { text: optText, isCorrect: idx === q.correctIndex };
+        });
+        const shuffledOpts = shuffleArray(indexedOptions);
+        const newCorrectIdx = shuffledOpts.findIndex(function (o) { return o.isCorrect; });
+        return {
+          id: q.id,
+          category: q.category,
+          question: q.question,
+          options: shuffledOpts.map(function (o) { return o.text; }),
+          correctIndex: newCorrectIdx,
+          explanation: q.explanation,
+          userSelectedIndex: null,
+          isCorrect: false
+        };
+      });
+    }
+
+    const WORLD_WIDTH = 5800;
+    const WORLD_HEIGHT = 540;
+    const CANVAS_W = 960;
+    const CANVAS_H = 540;
+    const GRAVITY = 1550;
+    const JUMP_VEL = -635;
+    const MOVE_SPEED = 295;
+
+    let paletteCache = null;
+    function getPalette() {
+      if (paletteCache) return paletteCache;
+      const cs = getComputedStyle(document.documentElement);
+      const g = function (name, fallback) {
+        const v = cs.getPropertyValue(name).trim();
+        return v || fallback;
+      };
+      paletteCache = {
+        skyTop: g('--game-sky-top', '#cfe9f2'),
+        skyBottom: g('--game-sky-bottom', '#f6efe2'),
+        hillFar: g('--game-hill-far', '#b8d3be'),
+        hillNear: g('--game-hill-near', '#8cb597'),
+        grass: g('--game-grass', '#458559'),
+        soil: g('--game-soil', '#8e613e'),
+        soilDark: g('--game-soil-dark', '#6b472b'),
+        brick: g('--game-brick', '#b56536'),
+        qblock: g('--game-qblock', '#d99426'),
+        qblockUsed: g('--game-qblock-used', '#9d9487'),
+        coin: g('--game-coin', '#f0b429'),
+        coinShine: g('--game-coin-shine', '#fff1b8'),
+        hat: g('--game-hero-hat', '#c84b31'),
+        suit: g('--game-hero-suit', '#366948'),
+        skin: g('--game-hero-skin', '#f5cfa8'),
+        stress: g('--game-enemy-stress', '#6d4c7d'),
+        anger: g('--game-enemy-anger', '#c4492c'),
+        pole: g('--game-flag-pole', '#4a524b'),
+        cloud: g('--game-cloud', '#fffdf8'),
+        textDark: g('--on-surface', '#2a302b'),
+        white: g('--on-primary', '#ffffff'),
+        positive: g('--positive', '#2d6a43'),
+        tertiary: g('--tertiary', '#8f5822')
+      };
+      return paletteCache;
+    }
+
+    let gameSession = null;
+    let animFrameId = null;
+    let lastTimestamp = 0;
+
+    const inputState = {
+      left: false,
+      right: false,
+      jumpPressed: false,
+      jumpBufferTimer: 0,
+      interactPressed: false
+    };
+
+    function buildLevelData(quizSet) {
+      const platforms = [
+        { x: 0, y: 460, w: 660, h: 80, kind: 'ground' },
+        { x: 760, y: 460, w: 560, h: 80, kind: 'ground' },
+        { x: 1425, y: 460, w: 480, h: 80, kind: 'ground' },
+        { x: 240, y: 365, w: 150, h: 22, kind: 'ledge' },
+        { x: 465, y: 300, w: 165, h: 22, kind: 'ledge' },
+        { x: 890, y: 360, w: 170, h: 22, kind: 'ledge' },
+        { x: 1125, y: 300, w: 160, h: 22, kind: 'ledge' },
+        { x: 1540, y: 360, w: 170, h: 22, kind: 'ledge' },
+
+        { x: 2010, y: 460, w: 580, h: 80, kind: 'ground' },
+        { x: 2695, y: 460, w: 560, h: 80, kind: 'ground' },
+        { x: 3360, y: 460, w: 500, h: 80, kind: 'ground' },
+        { x: 2130, y: 365, w: 160, h: 22, kind: 'ledge' },
+        { x: 2360, y: 295, w: 175, h: 22, kind: 'ledge' },
+        { x: 2810, y: 360, w: 165, h: 22, kind: 'ledge' },
+        { x: 3040, y: 290, w: 175, h: 22, kind: 'ledge' },
+        { x: 3480, y: 355, w: 175, h: 22, kind: 'ledge' },
+
+        { x: 3965, y: 460, w: 620, h: 80, kind: 'ground' },
+        { x: 4690, y: 460, w: 1110, h: 80, kind: 'ground' },
+        { x: 4090, y: 365, w: 165, h: 22, kind: 'ledge' },
+        { x: 4330, y: 295, w: 170, h: 22, kind: 'ledge' },
+        { x: 4810, y: 360, w: 170, h: 22, kind: 'ledge' },
+        { x: 5040, y: 290, w: 170, h: 22, kind: 'ledge' },
+
+        { x: 5280, y: 416, w: 54, h: 44, kind: 'step' },
+        { x: 5334, y: 372, w: 54, h: 88, kind: 'step' },
+        { x: 5388, y: 328, w: 54, h: 132, kind: 'step' },
+        { x: 5442, y: 284, w: 54, h: 176, kind: 'step' },
+        { x: 5496, y: 240, w: 74, h: 220, kind: 'step' }
+      ];
+
+      const qBlockCoords = [
+        { x: 185, y: 335 }, { x: 525, y: 185 }, { x: 955, y: 245 }, { x: 1185, y: 185 }, { x: 1605, y: 245 },
+        { x: 2190, y: 250 }, { x: 2425, y: 180 }, { x: 2870, y: 245 }, { x: 3105, y: 175 }, { x: 3545, y: 240 },
+        { x: 4150, y: 250 }, { x: 4395, y: 180 }, { x: 4875, y: 245 }, { x: 5105, y: 175 }, { x: 5340, y: 235 }
+      ];
+
+      const qBlocks = qBlockCoords.map(function (pos, idx) {
+        return {
+          id: idx,
+          x: pos.x,
+          y: pos.y,
+          w: 40,
+          h: 40,
+          used: false,
+          bounceOffset: 0,
+          questionIndex: idx,
+          category: quizSet[idx] ? quizSet[idx].category : 'สุขศึกษา'
+        };
+      });
+
+      const coinCoords = [
+        [120, 415], [275, 325], [335, 325], [495, 260], [585, 260],
+        [710, 390], [830, 415], [925, 320], [1015, 320], [1165, 260],
+        [1370, 390], [1495, 415], [1585, 320], [1665, 320], [1830, 390],
+        [1955, 390], [2170, 325], [2240, 325], [2405, 255], [2485, 255],
+        [2640, 390], [2850, 320], [2925, 320], [3085, 250], [3165, 250],
+        [3305, 390], [3525, 315], [3605, 315], [3910, 390], [4130, 325],
+        [4205, 325], [4375, 255], [4855, 320], [5090, 250], [5520, 200]
+      ];
+      const coins = coinCoords.map(function (c, i) {
+        return { id: i, x: c[0], y: c[1], r: 12, collected: false };
+      });
+
+      const hearts = [
+        { x: 1255, y: 260, collected: false },
+        { x: 3145, y: 250, collected: false },
+        { x: 4445, y: 255, collected: false }
+      ];
+
+      const enemies = [
+        { x: 410, minX: 280, maxX: 620, y: 424, w: 36, h: 36, vx: 75, kind: 'stress', label: 'เครียด', alive: true },
+        { x: 920, minX: 790, maxX: 1180, y: 424, w: 36, h: 36, vx: -85, kind: 'anger', label: 'โกรธ', alive: true },
+        { x: 1150, minX: 1130, maxX: 1265, y: 264, w: 34, h: 34, vx: 60, kind: 'stress', label: 'กังวล', alive: true },
+        { x: 1620, minX: 1460, maxX: 1850, y: 424, w: 36, h: 36, vx: 90, kind: 'anger', label: 'หงุดหงิด', alive: true },
+        { x: 2240, minX: 2040, maxX: 2530, y: 424, w: 36, h: 36, vx: -95, kind: 'stress', label: 'ฟุ้งซ่าน', alive: true },
+        { x: 2390, minX: 2365, maxX: 2515, y: 259, w: 34, h: 34, vx: 65, kind: 'anger', label: 'ใจร้อน', alive: true },
+        { x: 2940, minX: 2730, maxX: 3200, y: 424, w: 36, h: 36, vx: 100, kind: 'stress', label: 'ท้อแท้', alive: true },
+        { x: 3070, minX: 3045, maxX: 3195, y: 254, w: 34, h: 34, vx: -70, kind: 'anger', label: 'กดดัน', alive: true },
+        { x: 3560, minX: 3390, maxX: 3810, y: 424, w: 36, h: 36, vx: 95, kind: 'stress', label: 'วิตก', alive: true },
+        { x: 4180, minX: 4000, maxX: 4520, y: 424, w: 36, h: 36, vx: -100, kind: 'anger', label: 'เก็บกด', alive: true },
+        { x: 4860, minX: 4720, maxX: 5180, y: 424, w: 38, h: 38, vx: 105, kind: 'stress', label: 'เหนื่อยล้า', alive: true },
+        { x: 5075, minX: 5045, maxX: 5190, y: 254, w: 34, h: 34, vx: 75, kind: 'anger', label: 'เครียดสะสม', alive: true }
+      ];
+
+      const flagpole = { x: 5670, y: 180, w: 18, h: 280 };
+
+      return { platforms, qBlocks, coins, hearts, enemies, flagpole };
+    }
+
+    function startGame() {
+      const nameEl = document.getElementById('reg-name');
+      const roomEl = document.getElementById('reg-room');
+      const numEl = document.getElementById('reg-number');
+      const errEl = document.getElementById('reg-error-msg');
+      if (!nameEl || !roomEl || !numEl) return;
+
+      const fullName = nameEl.value.trim().replace(/\s+/g, ' ');
+      const room = roomEl.value;
+      const studentNumber = numEl.value.trim();
+
+      if (!fullName || fullName.length < 2) {
+        if (errEl) {
+          errEl.textContent = 'กรุณากรอกชื่อ-นามสกุลให้เรียบร้อยก่อนเริ่มเล่น';
+          errEl.classList.remove('hidden');
+        }
+        nameEl.focus();
+        return;
+      }
+      if (!studentNumber || Number(studentNumber) < 1 || Number(studentNumber) > 60) {
+        if (errEl) {
+          errEl.textContent = 'กรุณากรอกเลขที่นักเรียน (1–60) ให้ถูกต้อง';
+          errEl.classList.remove('hidden');
+        }
+        numEl.focus();
+        return;
+      }
+
+      const prevAttempts = getStudentAttempts(fullName, room, studentNumber);
+      if (prevAttempts.length >= MAX_ATTEMPTS) {
+        if (errEl) {
+          errEl.textContent = `ขออภัย คุณเล่นครบ ${MAX_ATTEMPTS} ครั้งแล้ว`;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      ensureAudioContext();
+
+      const quizSet = generateRandomizedQuizSet();
+      const level = buildLevelData(quizSet);
+
+      gameSession = {
+        student: {
+          fullName: fullName,
+          room: room,
+          studentNumber: studentNumber,
+          attemptNo: prevAttempts.length + 1
+        },
+        quizSet: quizSet,
+        level: level,
+        player: {
+          x: 70,
+          y: 380,
+          w: 32,
+          h: 44,
+          vx: 0,
+          vy: 0,
+          facing: 1,
+          onGround: false,
+          coyoteTimer: 0,
+          invulnTimer: 0,
+          safeX: 70,
+          safeY: 380,
+          walkPhase: 0
+        },
+        cameraX: 0,
+        hearts: 5,
+        maxHearts: 5,
+        coins: 0,
+        obstaclesCleared: 0,
+        questionsAnswered: 0,
+        correctCount: 0,
+        reachedGoal: false,
+        timeRemaining: GAME_DURATION_SEC,
+        pausedForQuiz: false,
+        pausedForFlagPrompt: false,
+        activeQuizIndex: -1,
+        finished: false,
+        popups: [],
+        nearbyQBlockId: -1
+      };
+
+      document.getElementById('screen-register').classList.add('hidden');
+      document.getElementById('screen-summary').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      document.getElementById('quiz-overlay').classList.add('hidden');
+      document.getElementById('flag-prompt-overlay').classList.add('hidden');
+
+      const earlyBtn = document.getElementById('btn-end-early');
+      if (earlyBtn) {
+        earlyBtn.dataset.armed = 'false';
+        earlyBtn.textContent = 'ยุติรอบนี้และสรุปคะแนน';
+      }
+
+      updateHud();
+      updateAttemptStrip(prevAttempts.length);
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      lastTimestamp = performance.now();
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function addPopup(x, y, text, color) {
+      if (!gameSession) return;
+      gameSession.popups.push({ x, y, text, color, life: 1.0 });
+    }
+
+    function computeLiveScores(sess) {
+      const quizScore = Math.min(5.0, Math.round((sess.correctCount * (5.0 / TOTAL_QUIZ_COUNT)) * 100) / 100);
+      const coinPts = (Math.min(sess.coins, TOTAL_COINS_COUNT) / TOTAL_COINS_COUNT) * 1.5;
+      const obsPts = (Math.min(sess.obstaclesCleared, TOTAL_OBSTACLES_COUNT) / TOTAL_OBSTACLES_COUNT) * 0.75;
+      const goalPts = sess.reachedGoal ? 0.75 : 0;
+      const missionScore = Math.round((coinPts + obsPts + goalPts) * 100) / 100;
+
+      let timeScore = 0;
+      if (sess.reachedGoal && sess.timeRemaining > 0) {
+        timeScore = Math.min(2.0, (sess.timeRemaining / 420) * 2.0);
+        timeScore = Math.round(timeScore * 100) / 100;
+      }
+      const totalScore = Math.min(10.0, Math.round((quizScore + missionScore + timeScore) * 100) / 100);
+      return { quizScore, missionScore, coinPts, obsPts, goalPts, timeScore, totalScore };
+    }
+
+    function updateHud() {
+      if (!gameSession) return;
+      const s = gameSession;
+      document.getElementById('hud-player').textContent = `${s.student.room} #${s.student.studentNumber} (${s.student.attemptNo}/3)`;
+
+      const tEl = document.getElementById('hud-timer');
+      const secs = Math.max(0, Math.ceil(s.timeRemaining));
+      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+      const ss = String(secs % 60).padStart(2, '0');
+      tEl.textContent = `${mm}:${ss}`;
+      tEl.className = 'hud-val';
+      if (secs <= 45) tEl.classList.add('is-urgent');
+      else if (secs <= 120) tEl.classList.add('is-warn');
+
+      document.getElementById('hud-hearts').textContent = `${s.hearts} / ${s.maxHearts}`;
+      document.getElementById('hud-questions').textContent = `${s.questionsAnswered} / ${TOTAL_QUIZ_COUNT}`;
+      document.getElementById('hud-coins').textContent = `${s.coins} / ${TOTAL_COINS_COUNT}`;
+      document.getElementById('hud-obstacles').textContent = `${s.obstaclesCleared} / ${TOTAL_OBSTACLES_COUNT}`;
+      document.getElementById('hud-score').textContent = computeLiveScores(s).totalScore.toFixed(2);
+
+      const px = s.player.x;
+      const z1 = document.getElementById('zone-pill-1');
+      const z2 = document.getElementById('zone-pill-2');
+      const z3 = document.getElementById('zone-pill-3');
+      z1.className = px < 1900 ? 'strip-cell is-prep' : 'strip-cell is-peak';
+      z2.className = px >= 1900 && px < 3850 ? 'strip-cell is-prep' : (px >= 3850 ? 'strip-cell is-peak' : 'strip-cell');
+      z3.className = px >= 3850 ? (s.reachedGoal ? 'strip-cell is-peak' : 'strip-cell is-prep') : 'strip-cell';
+    }
+
+    function gameLoop(timestamp) {
+      if (!gameSession || gameSession.finished) return;
+      const dt = Math.min(0.033, Math.max(0.001, (timestamp - lastTimestamp) / 1000));
+      lastTimestamp = timestamp;
+
+      if (!gameSession.pausedForFlagPrompt) {
+        gameSession.timeRemaining -= dt;
+        if (gameSession.timeRemaining <= 0) {
+          gameSession.timeRemaining = 0;
+          updateHud();
+          finishGame('timeout');
+          return;
+        }
+      }
+
+      if (!gameSession.pausedForQuiz && !gameSession.pausedForFlagPrompt) {
+        updatePhysics(dt);
+      }
+
+      updateHud();
+      renderCanvas();
+
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function aabbOverlap(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function updatePhysics(dt) {
+      const s = gameSession;
+      const p = s.player;
+      const lvl = s.level;
+
+      if (p.invulnTimer > 0) p.invulnTimer -= dt;
+      if (inputState.jumpBufferTimer > 0) inputState.jumpBufferTimer -= dt;
+
+      let dir = 0;
+      if (inputState.left) dir -= 1;
+      if (inputState.right) dir += 1;
+
+      if (dir !== 0) {
+        p.vx = dir * MOVE_SPEED;
+        p.facing = dir;
+        if (p.onGround) p.walkPhase += dt * 12;
+      } else {
+        p.vx *= 0.72;
+        if (Math.abs(p.vx) < 8) p.vx = 0;
+      }
+
+      if (p.onGround) p.coyoteTimer = 0.1;
+      else p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
+
+      if (inputState.jumpBufferTimer > 0 && p.coyoteTimer > 0) {
+        p.vy = JUMP_VEL;
+        p.onGround = false;
+        p.coyoteTimer = 0;
+        inputState.jumpBufferTimer = 0;
+        sfxJump();
+      }
+
+      p.vy = Math.min(920, p.vy + GRAVITY * dt);
+
+      p.x += p.vx * dt;
+      if (p.x < 0) p.x = 0;
+      if (p.x > WORLD_WIDTH - p.w) p.x = WORLD_WIDTH - p.w;
+
+      for (let i = 0; i < lvl.platforms.length; i++) {
+        const plat = lvl.platforms[i];
+        if (plat.kind === 'ledge') continue;
+        if (aabbOverlap(p, plat)) {
+          if (p.vx > 0) p.x = plat.x - p.w;
+          else if (p.vx < 0) p.x = plat.x + plat.w;
+          p.vx = 0;
+        }
+      }
+
+      const prevBottom = p.y + p.h;
+      const prevTop = p.y;
+      p.y += p.vy * dt;
+      p.onGround = false;
+
+      for (let i = 0; i < lvl.platforms.length; i++) {
+        const plat = lvl.platforms[i];
+        if (!aabbOverlap(p, plat)) continue;
+
+        if (plat.kind === 'ledge') {
+          if (p.vy >= 0 && prevBottom <= plat.y + 12) {
+            p.y = plat.y - p.h;
+            p.vy = 0;
+            p.onGround = true;
+            p.safeX = Math.max(plat.x + 8, Math.min(plat.x + plat.w - p.w - 8, p.x));
+            p.safeY = plat.y - p.h - 4;
+          }
+        } else {
+          if (p.vy >= 0 && prevBottom <= plat.y + 18) {
+            p.y = plat.y - p.h;
+            p.vy = 0;
+            p.onGround = true;
+            if (plat.kind === 'ground') {
+              p.safeX = Math.max(plat.x + 12, Math.min(plat.x + plat.w - p.w - 12, p.x));
+              p.safeY = plat.y - p.h - 4;
+            }
+          } else if (p.vy < 0 && prevTop >= plat.y + plat.h - 14) {
+            p.y = plat.y + plat.h;
+            p.vy = 0;
+          }
+        }
+      }
+
+      s.nearbyQBlockId = -1;
+      for (let i = 0; i < lvl.qBlocks.length; i++) {
+        const qb = lvl.qBlocks[i];
+        if (qb.bounceOffset < 0) qb.bounceOffset = Math.min(0, qb.bounceOffset + dt * 60);
+
+        const dist = Math.hypot((p.x + p.w / 2) - (qb.x + qb.w / 2), (p.y + p.h / 2) - (qb.y + qb.h / 2));
+        if (!qb.used && dist < 85) {
+          s.nearbyQBlockId = qb.id;
+        }
+
+        if (aabbOverlap(p, qb)) {
+          if (p.vy < 0 && prevTop >= qb.y + qb.h - 18) {
+            p.y = qb.y + qb.h;
+            p.vy = 110;
+            if (!qb.used) {
+              qb.bounceOffset = -10;
+              sfxBump();
+              openQuizForBlock(qb);
+            }
+          } else if (p.vy >= 0 && prevBottom <= qb.y + 14) {
+            p.y = qb.y - p.h;
+            p.vy = 0;
+            p.onGround = true;
+          } else {
+            if (p.x + p.w / 2 < qb.x + qb.w / 2) p.x = qb.x - p.w;
+            else p.x = qb.x + qb.w;
+          }
+        }
+      }
+
+      if (inputState.interactPressed) {
+        inputState.interactPressed = false;
+        if (s.nearbyQBlockId !== -1) {
+          const targetQb = lvl.qBlocks[s.nearbyQBlockId];
+          if (targetQb && !targetQb.used) {
+            sfxBump();
+            openQuizForBlock(targetQb);
+          }
+        }
+      }
+
+      const pCx = p.x + p.w / 2;
+      const pCy = p.y + p.h / 2;
+      for (let i = 0; i < lvl.coins.length; i++) {
+        const c = lvl.coins[i];
+        if (c.collected) continue;
+        if (Math.hypot(pCx - c.x, pCy - c.y) < c.r + 22) {
+          c.collected = true;
+          s.coins += 1;
+          sfxCoin();
+          addPopup(c.x, c.y - 10, '+เหรียญสมดุล!', getPalette().tertiary);
+        }
+      }
+
+      for (let i = 0; i < lvl.hearts.length; i++) {
+        const hItem = lvl.hearts[i];
+        if (hItem.collected) continue;
+        if (Math.hypot(pCx - hItem.x, pCy - hItem.y) < 32) {
+          hItem.collected = true;
+          if (s.hearts < s.maxHearts) s.hearts += 1;
+          sfxCorrect();
+          addPopup(hItem.x, hItem.y - 10, '+1 พลังใจ ❤️', getPalette().positive);
+        }
+      }
+
+      for (let i = 0; i < lvl.enemies.length; i++) {
+        const en = lvl.enemies[i];
+        if (!en.alive) continue;
+        en.x += en.vx * dt;
+        if (en.x <= en.minX) {
+          en.x = en.minX;
+          en.vx = Math.abs(en.vx);
+        } else if (en.x + en.w >= en.maxX) {
+          en.x = en.maxX - en.w;
+          en.vx = -Math.abs(en.vx);
+        }
+
+        if (aabbOverlap(p, en)) {
+          if (p.vy > 0 && prevBottom <= en.y + 18) {
+            en.alive = false;
+            p.vy = -420;
+            s.obstaclesCleared += 1;
+            sfxStomp();
+            addPopup(en.x + en.w / 2, en.y - 10, `จัดการ "${en.label}"!`, getPalette().positive);
+          } else if (p.invulnTimer <= 0) {
+            damagePlayer(1);
+          }
+        }
+      }
+
+      if (p.y > WORLD_HEIGHT + 40) {
+        damagePlayer(1, true);
+      }
+
+      const flag = lvl.flagpole;
+      if (p.x + p.w >= flag.x - 8 && p.x <= flag.x + flag.w + 26 && p.y + p.h >= flag.y) {
+        if (s.questionsAnswered < TOTAL_QUIZ_COUNT) {
+          s.pausedForFlagPrompt = true;
+          document.getElementById('flag-prompt-desc').textContent = `คุณตอบคำถามไปแล้ว ${s.questionsAnswered} / ${TOTAL_QUIZ_COUNT} ข้อ ต้องการเข้าเส้นชัยและคำนวณคะแนนเลย หรือเดินย้อนกลับไปเก็บอิฐคำถามให้ครบก่อน?`;
+          document.getElementById('flag-prompt-overlay').classList.remove('hidden');
+        } else {
+          confirmReachGoal();
+        }
+      }
+
+      for (let i = s.popups.length - 1; i >= 0; i--) {
+        s.popups[i].y -= 36 * dt;
+        s.popups[i].life -= dt;
+        if (s.popups[i].life <= 0) s.popups.splice(i, 1);
+      }
+
+      const targetCam = Math.max(0, Math.min(WORLD_WIDTH - CANVAS_W, p.x - CANVAS_W * 0.36));
+      s.cameraX += (targetCam - s.cameraX) * Math.min(1, dt * 8);
+    }
+
+    function damagePlayer(amount, isPit) {
+      const s = gameSession;
+      if (!s || s.finished) return;
+      s.hearts = Math.max(0, s.hearts - amount);
+      sfxHurt();
+      addPopup(s.player.x + 16, s.player.y - 12, '-1 พลังใจ', getPalette().hat);
+
+      if (s.hearts <= 0) {
+        updateHud();
+        finishGame('hearts');
+        return;
+      }
+
+      s.player.invulnTimer = 1.6;
+      if (isPit) {
+        s.player.x = s.player.safeX;
+        s.player.y = s.player.safeY;
+        s.player.vx = 0;
+        s.player.vy = 0;
+      } else {
+        s.player.vy = -310;
+        s.player.vx = -s.player.facing * 180;
+      }
+    }
+
+    const THAI_OPT_LETTERS = ['ก', 'ข', 'ค', 'ง'];
+
+    function openQuizForBlock(qb) {
+      if (!gameSession) return;
+      qb.used = true;
+      gameSession.pausedForQuiz = true;
+      gameSession.activeQuizIndex = qb.questionIndex;
+      inputState.left = false;
+      inputState.right = false;
+
+      const qObj = gameSession.quizSet[qb.questionIndex];
+      document.getElementById('quiz-cat-badge').textContent = qObj.category;
+      document.getElementById('quiz-progress-label').textContent = `ข้อที่ ${gameSession.questionsAnswered + 1} / ${TOTAL_QUIZ_COUNT}`;
+      document.getElementById('quiz-q-text').textContent = qObj.question;
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-continue-row').classList.add('hidden');
+
+      document.getElementById('quiz-options-list').innerHTML = qObj.options.map(function (optText, idx) {
+        return `<button type="button" class="quiz-opt-btn" onclick="selectQuizOption(${idx})">
+          <span class="opt-letter">${THAI_OPT_LETTERS[idx]}</span>
+          <span>${escapeHtml(optText)}</span>
+        </button>`;
+      }).join('');
+
+      document.getElementById('quiz-overlay').classList.remove('hidden');
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (!gameSession || gameSession.activeQuizIndex < 0) return;
+      const qObj = gameSession.quizSet[gameSession.activeQuizIndex];
+      if (!qObj || qObj.userSelectedIndex !== null) return;
+
+      qObj.userSelectedIndex = chosenIdx;
+      qObj.isCorrect = (chosenIdx === qObj.correctIndex);
+      gameSession.questionsAnswered += 1;
+      if (qObj.isCorrect) {
+        gameSession.correctCount += 1;
+        sfxCorrect();
+      } else {
+        sfxWrong();
+      }
+
+      const btns = document.getElementById('quiz-options-list').querySelectorAll('.quiz-opt-btn');
+      btns.forEach(function (btn, idx) {
+        btn.disabled = true;
+        if (idx === qObj.correctIndex) btn.classList.add('is-correct');
+        else if (idx === chosenIdx && !qObj.isCorrect) btn.classList.add('is-wrong');
+      });
+
+      const ptsPerQ = (5.0 / TOTAL_QUIZ_COUNT).toFixed(2);
+      const fbEl = document.getElementById('quiz-feedback-box');
+      if (qObj.isCorrect) {
+        fbEl.textContent = `ถูกต้อง! (+${ptsPerQ} คะแนน) — ${qObj.explanation}`;
+        fbEl.className = 'status-banner is-ok';
+      } else {
+        fbEl.textContent = `ยังไม่ถูก — เฉลยคือ "${THAI_OPT_LETTERS[qObj.correctIndex]}. ${qObj.options[qObj.correctIndex]}" (${qObj.explanation})`;
+        fbEl.className = 'status-banner is-error';
+      }
+      fbEl.classList.remove('hidden');
+
+      document.getElementById('quiz-continue-row').classList.remove('hidden');
+      document.getElementById('btn-quiz-continue').focus();
+      updateHud();
+    }
+
+    function closeQuizOverlay() {
+      if (!gameSession) return;
+      document.getElementById('quiz-overlay').classList.add('hidden');
+      gameSession.pausedForQuiz = false;
+      gameSession.activeQuizIndex = -1;
+    }
+
+    function resumeFromFlagPrompt() {
+      if (!gameSession) return;
+      document.getElementById('flag-prompt-overlay').classList.add('hidden');
+      gameSession.pausedForFlagPrompt = false;
+      gameSession.player.x = gameSession.level.flagpole.x - 65;
+    }
+
+    function confirmReachGoal() {
+      if (!gameSession || gameSession.finished) return;
+      document.getElementById('flag-prompt-overlay').classList.add('hidden');
+      gameSession.pausedForFlagPrompt = false;
+      gameSession.reachedGoal = true;
+      sfxVictory();
+      finishGame('goal');
+    }
+
+    function handleEarlyFinishClick(btn) {
+      if (!gameSession || gameSession.finished) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'กดอีกครั้งเพื่อยืนยันจบเกม';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'ยุติรอบนี้และสรุปคะแนน';
+      finishGame('manual');
+    }
+
+    function renderCanvas() {
+      const canvas = document.getElementById('game-canvas');
+      if (!canvas || !gameSession) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const pal = getPalette();
+      const s = gameSession;
+      const camX = s.cameraX;
+      const lvl = s.level;
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+      skyGrad.addColorStop(0, pal.skyTop);
+      skyGrad.addColorStop(1, pal.skyBottom);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+      ctx.fillStyle = pal.cloud;
+      for (let i = 0; i < 14; i++) {
+        const cx = ((i * 380) - camX * 0.25) % (CANVAS_W + 240);
+        const drawX = cx < -120 ? cx + CANVAS_W + 240 : cx;
+        const cy = 65 + (i % 3) * 42;
+        ctx.beginPath();
+        ctx.arc(drawX, cy, 24, 0, Math.PI * 2);
+        ctx.arc(drawX + 24, cy - 8, 28, 0, Math.PI * 2);
+        ctx.arc(drawX + 52, cy, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = pal.hillFar;
+      for (let i = -1; i < 8; i++) {
+        const hx = i * 260 - (camX * 0.35) % 260;
+        ctx.beginPath();
+        ctx.arc(hx + 130, 465, 160, Math.PI, 0);
+        ctx.fill();
+      }
+      ctx.fillStyle = pal.hillNear;
+      for (let i = -1; i < 10; i++) {
+        const hx = i * 210 - (camX * 0.55) % 210;
+        ctx.beginPath();
+        ctx.arc(hx + 105, 470, 115, Math.PI, 0);
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(-camX, 0);
+
+      const zones = [
+        { x: 90, title: 'ด่านที่ 1: สมดุลสุขภาพกายและจิต' },
+        { x: 2040, title: 'ด่านที่ 2: จัดการอารมณ์และความเครียด' },
+        { x: 3995, title: 'ด่านที่ 3: บันไดมาสโลว์ 5 ขั้น สู่เส้นชัย' }
+      ];
+      ctx.font = 'bold 14px "Noto Sans Thai", sans-serif';
+      for (let i = 0; i < zones.length; i++) {
+        ctx.fillStyle = pal.soilDark;
+        ctx.fillRect(zones[i].x, 405, 4, 55);
+        ctx.fillStyle = pal.cloud;
+        ctx.fillRect(zones[i].x - 10, 376, 265, 30);
+        ctx.strokeStyle = pal.soilDark;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(zones[i].x - 10, 376, 265, 30);
+        ctx.fillStyle = pal.textDark;
+        ctx.fillText(zones[i].title, zones[i].x, 396);
+      }
+
+      for (let i = 0; i < lvl.platforms.length; i++) {
+        const pl = lvl.platforms[i];
+        if (pl.x + pl.w < camX - 40 || pl.x > camX + CANVAS_W + 40) continue;
+        if (pl.kind === 'ground') {
+          ctx.fillStyle = pal.soil;
+          ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+          ctx.fillStyle = pal.grass;
+          ctx.fillRect(pl.x, pl.y, pl.w, 16);
+          ctx.fillStyle = pal.soilDark;
+          for (let sx = pl.x + 18; sx < pl.x + pl.w - 20; sx += 44) {
+            ctx.fillRect(sx, pl.y + 30, 12, 8);
+          }
+        } else if (pl.kind === 'ledge') {
+          ctx.fillStyle = pal.brick;
+          ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+          ctx.fillStyle = pal.grass;
+          ctx.fillRect(pl.x, pl.y, pl.w, 7);
+        } else {
+          ctx.fillStyle = pal.brick;
+          ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+          ctx.strokeStyle = pal.soilDark;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(pl.x, pl.y, pl.w, pl.h);
+        }
+      }
+
+      const flag = lvl.flagpole;
+      ctx.fillStyle = pal.pole;
+      ctx.fillRect(flag.x, flag.y, 8, flag.h);
+      ctx.beginPath();
+      ctx.arc(flag.x + 4, flag.y, 10, 0, Math.PI * 2);
+      ctx.fillStyle = pal.coin;
+      ctx.fill();
+      ctx.fillStyle = pal.hat;
+      ctx.beginPath();
+      ctx.moveTo(flag.x + 8, flag.y + 12);
+      ctx.lineTo(flag.x + 76, flag.y + 32);
+      ctx.lineTo(flag.x + 8, flag.y + 52);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = pal.white;
+      ctx.font = 'bold 13px "Noto Sans Thai", sans-serif';
+      ctx.fillText('เส้นชัย', flag.x + 14, flag.y + 36);
+
+      for (let i = 0; i < lvl.qBlocks.length; i++) {
+        const qb = lvl.qBlocks[i];
+        if (qb.x + qb.w < camX - 40 || qb.x > camX + CANVAS_W + 40) continue;
+        const drawY = qb.y + qb.bounceOffset;
+        ctx.fillStyle = qb.used ? pal.qblockUsed : pal.qblock;
+        ctx.fillRect(qb.x, drawY, qb.w, qb.h);
+        ctx.strokeStyle = pal.soilDark;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(qb.x, drawY, qb.w, qb.h);
+
+        ctx.fillStyle = pal.white;
+        ctx.font = 'bold 24px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(qb.used ? '✓' : '?', qb.x + qb.w / 2, drawY + 29);
+
+        if (!qb.used && s.nearbyQBlockId === qb.id) {
+          ctx.fillStyle = pal.textDark;
+          ctx.font = 'bold 12px "Noto Sans Thai", sans-serif';
+          ctx.fillText('โหม่ง หรือกด E', qb.x + qb.w / 2, drawY - 8);
+        }
+        ctx.textAlign = 'left';
+      }
+
+      const pulse = Math.sin(performance.now() / 160) * 2.5;
+      for (let i = 0; i < lvl.coins.length; i++) {
+        const c = lvl.coins[i];
+        if (c.collected) continue;
+        if (c.x < camX - 30 || c.x > camX + CANVAS_W + 30) continue;
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, Math.max(5, c.r - Math.abs(pulse)), c.r, 0, 0, Math.PI * 2);
+        ctx.fillStyle = pal.coin;
+        ctx.fill();
+        ctx.strokeStyle = pal.tertiary;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(c.x - 2, c.y - 3, 3, 0, Math.PI * 2);
+        ctx.fillStyle = pal.coinShine;
+        ctx.fill();
+      }
+
+      for (let i = 0; i < lvl.hearts.length; i++) {
+        const hItem = lvl.hearts[i];
+        if (hItem.collected) continue;
+        ctx.font = '24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('❤️', hItem.x, hItem.y + 8);
+        ctx.textAlign = 'left';
+      }
+
+      for (let i = 0; i < lvl.enemies.length; i++) {
+        const en = lvl.enemies[i];
+        if (!en.alive) continue;
+        if (en.x + en.w < camX - 40 || en.x > camX + CANVAS_W + 40) continue;
+        ctx.fillStyle = en.kind === 'stress' ? pal.stress : pal.anger;
+        ctx.beginPath();
+        ctx.roundRect(en.x, en.y, en.w, en.h, 12);
+        ctx.fill();
+
+        ctx.fillStyle = pal.white;
+        ctx.fillRect(en.x + 7, en.y + 10, 7, 7);
+        ctx.fillRect(en.x + 21, en.y + 10, 7, 7);
+        ctx.fillStyle = pal.textDark;
+        ctx.fillRect(en.x + 9, en.y + 12, 3, 3);
+        ctx.fillRect(en.x + 23, en.y + 12, 3, 3);
+
+        ctx.fillStyle = pal.textDark;
+        ctx.font = 'bold 11px "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(en.label, en.x + en.w / 2, en.y - 5);
+        ctx.textAlign = 'left';
+      }
+
+      const p = s.player;
+      const blinkHide = p.invulnTimer > 0 && Math.floor(p.invulnTimer * 14) % 2 === 0;
+      if (!blinkHide) {
+        const stride = p.onGround ? Math.sin(p.walkPhase) * 4 : 3;
+        ctx.fillStyle = pal.soilDark;
+        ctx.fillRect(p.x + 5, p.y + 34 + stride * 0.4, 8, 10);
+        ctx.fillRect(p.x + 19, p.y + 34 - stride * 0.4, 8, 10);
+
+        ctx.fillStyle = pal.suit;
+        ctx.fillRect(p.x + 4, p.y + 18, 24, 18);
+
+        ctx.fillStyle = pal.skin;
+        ctx.fillRect(p.x + 5, p.y + 6, 22, 14);
+
+        ctx.fillStyle = pal.hat;
+        ctx.fillRect(p.x + 3, p.y, 26, 8);
+        if (p.facing >= 0) ctx.fillRect(p.x + 16, p.y + 4, 16, 4);
+        else ctx.fillRect(p.x, p.y + 4, 16, 4);
+
+        ctx.fillStyle = pal.textDark;
+        const eyeX = p.facing >= 0 ? p.x + 21 : p.x + 8;
+        ctx.fillRect(eyeX, p.y + 10, 3, 4);
+      }
+
+      for (let i = 0; i < s.popups.length; i++) {
+        const pop = s.popups[i];
+        ctx.globalAlpha = Math.max(0, pop.life);
+        ctx.fillStyle = pop.color;
+        ctx.font = 'bold 14px "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.textAlign = 'left';
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+    }
+
+    let activeSummaryRecord = null;
+
+    async function finishGame(reason) {
+      if (!gameSession || gameSession.finished) return;
+      gameSession.finished = true;
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      const s = gameSession;
+      const scores = computeLiveScores(s);
+      const timeUsedSec = Math.round(GAME_DURATION_SEC - s.timeRemaining);
+
+      const record = {
+        id: `rec_${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        reason: reason,
+        fullName: s.student.fullName,
+        room: s.student.room,
+        studentNumber: s.student.studentNumber,
+        attemptNo: s.student.attemptNo,
+        totalScore: scores.totalScore,
+        quizScore: scores.quizScore,
+        missionScore: scores.missionScore,
+        coinPts: Math.round(scores.coinPts * 100) / 100,
+        obsPts: Math.round(scores.obsPts * 100) / 100,
+        goalPts: scores.goalPts,
+        timeScore: scores.timeScore,
+        correctCount: s.correctCount,
+        totalQuestions: TOTAL_QUIZ_COUNT,
+        questionsAnswered: s.questionsAnswered,
+        coins: s.coins,
+        obstaclesCleared: s.obstaclesCleared,
+        reachedGoal: s.reachedGoal,
+        timeRemainingSec: Math.round(s.timeRemaining),
+        timeUsedSec: timeUsedSec,
+        submittedToSheet: false,
+        reviewSet: s.quizSet
+      };
+
+      const key = normalizeStudentKey(record.fullName, record.room, record.studentNumber);
+      if (!Array.isArray(appState.attemptsByStudent[key])) {
+        appState.attemptsByStudent[key] = [];
+      }
+      const compactRecord = Object.assign({}, record);
+      delete compactRecord.reviewSet;
+      appState.attemptsByStudent[key].push(compactRecord);
+      appState.allRecords.push(compactRecord);
+      await persistAppState();
+
+      activeSummaryRecord = record;
+      showSummaryScreen(record);
+    }
+
+    function viewLastStudentSummary() {
+      const nameEl = document.getElementById('reg-name');
+      const roomEl = document.getElementById('reg-room');
+      const numEl = document.getElementById('reg-number');
+      if (!nameEl || !roomEl || !numEl) return;
+      const attempts = getStudentAttempts(nameEl.value.trim(), roomEl.value, numEl.value.trim());
+      if (attempts.length === 0) return;
+      activeSummaryRecord = attempts[attempts.length - 1];
+      showSummaryScreen(activeSummaryRecord);
+    }
+
+    function showSummaryScreen(rec) {
+      document.getElementById('screen-register').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-summary').classList.remove('hidden');
+
+      const reasonMap = {
+        goal: 'พิชิตเส้นชัยสำเร็จ! 🎉',
+        timeout: 'หมดเวลาการแข่งขัน 10 นาที ⏰',
+        hearts: 'พลังใจหมดลงแล้ว 💙',
+        manual: 'ยุติภารกิจและสรุปผลคะแนน 📋'
+      };
+
+      document.getElementById('sum-reason-badge').textContent = reasonMap[rec.reason] || 'สรุปผลการเล่น';
+      document.getElementById('sum-student-heading').textContent = `${rec.fullName} (${rec.room} เลขที่ ${rec.studentNumber}) • รอบที่ ${rec.attemptNo}/3`;
+      document.getElementById('sum-total-score').textContent = `${Number(rec.totalScore).toFixed(2)} / 10.00`;
+
+      let comment = 'ลองทบทวนความรู้และฝึกเล่นใหม่ในรอบถัดไปนะ!';
+      if (rec.totalScore >= 8.5) comment = 'ยอดเยี่ยมมาก! คุณเข้าใจสมดุลกาย-จิตและการจัดการความเครียดในระดับดีเยี่ยม';
+      else if (rec.totalScore >= 7.0) comment = 'ดีมาก! มีความรู้และทักษะการจัดการอารมณ์ที่แข็งแรง';
+      else if (rec.totalScore >= 5.0) comment = 'ผ่านเกณฑ์! ลองเก็บเหรียญและตอบคำถามให้ครบเพื่อคะแนนที่สูงขึ้น';
+      document.getElementById('sum-grade-comment').textContent = comment;
+
+      const qTotal = rec.totalQuestions || TOTAL_QUIZ_COUNT;
+      document.getElementById('sum-quiz-score').textContent = Number(rec.quizScore).toFixed(2);
+      document.getElementById('sum-quiz-detail').textContent = `ตอบถูก ${rec.correctCount} / ${qTotal} ข้อ (ตอบแล้ว ${rec.questionsAnswered} ข้อ)`;
+      document.getElementById('sum-mission-score').textContent = Number(rec.missionScore).toFixed(2);
+      document.getElementById('sum-mission-detail').textContent = `เหรียญ ${rec.coins}/${TOTAL_COINS_COUNT} (${Number(rec.coinPts).toFixed(2)}) • อุปสรรค ${rec.obstaclesCleared}/${TOTAL_OBSTACLES_COUNT} (${Number(rec.obsPts).toFixed(2)}) • เส้นชัย (${Number(rec.goalPts).toFixed(2)})`;
+      document.getElementById('sum-time-score').textContent = Number(rec.timeScore).toFixed(2);
+      document.getElementById('sum-time-detail').textContent = `ใช้เวลา ${rec.timeUsedSec} วินาที • เหลือเวลา ${rec.timeRemainingSec} วินาที`;
+
+      const used = getStudentAttempts(rec.fullName, rec.room, rec.studentNumber).length;
+      const playAgainBtn = document.getElementById('btn-play-again');
+      if (used >= MAX_ATTEMPTS) {
+        playAgainBtn.disabled = true;
+        playAgainBtn.textContent = `เล่นครบ ${MAX_ATTEMPTS} ครั้งแล้ว`;
+      } else {
+        playAgainBtn.disabled = false;
+        playAgainBtn.textContent = `เล่นรอบถัดไป (เหลือ ${MAX_ATTEMPTS - used} ครั้ง)`;
+      }
+      updateAttemptStrip(used);
+
+      const reviewEl = document.getElementById('sum-review-list');
+      const list = Array.isArray(rec.reviewSet) ? rec.reviewSet : [];
+      if (list.length === 0) {
+        reviewEl.innerHTML = `<p class="muted-note">ไม่มีรายละเอียดข้อสอบสำหรับประวัติรอบก่อนหน้า (คะแนนรวม ${Number(rec.totalScore).toFixed(2)}/10)</p>`;
+      } else {
+        reviewEl.innerHTML = list.map(function (q, idx) {
+          const answered = q.userSelectedIndex !== null;
+          const userText = answered ? `${THAI_OPT_LETTERS[q.userSelectedIndex]}. ${q.options[q.userSelectedIndex]}` : 'ยังไม่ได้ตอบข้อนี้ในด่าน';
+          const correctText = `${THAI_OPT_LETTERS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+          const statusClass = q.isCorrect ? '' : 'is-wrong';
+          const badgeText = q.isCorrect ? 'ตอบถูก' : 'ยังไม่ถูก / ไม่ได้ตอบ';
+          return `<div class="review-item ${statusClass}">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="pill-tag">${escapeHtml(q.category)}</span>
+              <strong style="font-size:0.85rem;">ข้อ ${idx + 1}: ${badgeText}</strong>
+            </div>
+            <p style="margin:0 0 6px 0; font-weight:700;">${escapeHtml(q.question)}</p>
+            <p style="margin:0; font-size:0.9rem;">คำตอบของคุณ: ${escapeHtml(userText)}</p>
+            <p style="margin:2px 0 0 0; font-size:0.9rem; color: var(--primary);"><strong>เฉลย:</strong> ${escapeHtml(correctText)} — ${escapeHtml(q.explanation)}</p>
+          </div>`;
+        }).join('');
+      }
+
+      updateSummarySheetBanner();
+    }
+
+    function updateSummarySheetBanner() {
+      const targetEl = document.getElementById('sum-sheet-target');
+      const statusEl = document.getElementById('sum-submit-status');
+      const submitBtn = document.getElementById('btn-submit-sheets');
+      if (!targetEl || !statusEl || !submitBtn || !activeSummaryRecord) return;
+
+      const activeUrl = appState.sheetUrl || DEFAULT_SHEET_URL;
+      if (activeUrl) {
+        targetEl.textContent = `พร้อมส่งข้อมูลไปยัง Google Sheets (สร้างแท็บห้อง "${activeSummaryRecord.room}" อัตโนมัติ)`;
+        submitBtn.disabled = false;
+      } else {
+        targetEl.textContent = `ยังไม่ได้ตั้งค่า Google Apps Script URL — กด "⚙️ ตั้งค่า Google Sheets" ด้านบนเพื่อวางลิงก์ หรือดาวน์โหลด CSV ด้านล่าง`;
+      }
+
+      if (activeSummaryRecord.submittedToSheet) {
+        statusEl.textContent = `ส่งคะแนนรอบที่ ${activeSummaryRecord.attemptNo} เข้า Google Sheets เรียบร้อยแล้ว!`;
+        statusEl.className = 'status-banner is-ok';
+        statusEl.classList.remove('hidden');
+      } else {
+        statusEl.classList.add('hidden');
+      }
+    }
+
+    async function submitCurrentResultToSheets() {
+      if (!activeSummaryRecord) return;
+      const statusEl = document.getElementById('sum-submit-status');
+      const submitBtn = document.getElementById('btn-submit-sheets');
+      const targetUrl = appState.sheetUrl || DEFAULT_SHEET_URL;
+      if (!targetUrl) {
+        statusEl.textContent = 'ยังไม่ได้ระบุ Google Apps Script Web App URL กรุณาเปิด "⚙️ ตั้งค่า Google Sheets" ด้านบนเพื่อวางลิงก์ก่อนส่งคะแนน';
+        statusEl.className = 'status-banner is-warn';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังส่งข้อมูล…';
+      statusEl.textContent = 'กำลังส่งคะแนนไปยัง Google Sheets…';
+      statusEl.className = 'status-banner is-info';
+      statusEl.classList.remove('hidden');
+
+      const payload = {
+        fullName: activeSummaryRecord.fullName,
+        room: activeSummaryRecord.room,
+        studentNumber: activeSummaryRecord.studentNumber,
+        attemptNo: activeSummaryRecord.attemptNo,
+        totalScore: activeSummaryRecord.totalScore,
+        quizScore: activeSummaryRecord.quizScore,
+        missionScore: activeSummaryRecord.missionScore,
+        timeScore: activeSummaryRecord.timeScore,
+        correctCount: activeSummaryRecord.correctCount,
+        totalQuestions: activeSummaryRecord.totalQuestions || TOTAL_QUIZ_COUNT,
+        coins: activeSummaryRecord.coins,
+        obstaclesCleared: activeSummaryRecord.obstaclesCleared,
+        reachedGoal: activeSummaryRecord.reachedGoal,
+        timeUsedSec: activeSummaryRecord.timeUsedSec,
+        timeRemainingSec: activeSummaryRecord.timeRemainingSec
+      };
+
+      try {
+        await fetch(targetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        activeSummaryRecord.submittedToSheet = true;
+        const match = appState.allRecords.find(function (r) { return r.id === activeSummaryRecord.id; });
+        if (match) match.submittedToSheet = true;
+        const key = normalizeStudentKey(activeSummaryRecord.fullName, activeSummaryRecord.room, activeSummaryRecord.studentNumber);
+        const list = appState.attemptsByStudent[key];
+        if (Array.isArray(list)) {
+          const item = list.find(function (r) { return r.id === activeSummaryRecord.id; });
+          if (item) item.submittedToSheet = true;
+        }
+        await persistAppState();
+
+        statusEl.textContent = `ส่งคะแนนเข้า Google Sheets (แท็บ "${activeSummaryRecord.room}") เรียบร้อยแล้ว!`;
+        statusEl.className = 'status-banner is-ok';
+      } catch (err) {
+        statusEl.textContent = 'ไม่สามารถเชื่อมต่อเครือข่ายได้ กรุณาดาวน์โหลด CSV หรือตรวจสอบลิงก์ Google Apps Script Web App URL อีกครั้ง';
+        statusEl.className = 'status-banner is-error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span aria-hidden="true">📤</span><span>ส่งคะแนนเข้า Google Sheets</span>';
+      }
+    }
+
+    function buildCsvString(records) {
+      const headers = [
+        'วันเวลา', 'รอบที่', 'ชื่อ-นามสกุล', 'ชั้น/ห้อง', 'เลขที่',
+        'คะแนนรวม (/10)', 'คะแนนคำถาม (/5)', 'คะแนนภารกิจ (/3)', 'โบนัสเวลา (/2)',
+        'ตอบถูก (ข้อ)', 'จำนวนข้อทั้งหมด', 'เหรียญ', 'ปราบอุปสรรค', 'ถึงเส้นชัย', 'เวลาที่ใช้ (วิ)', 'เวลาที่เหลือ (วิ)'
+      ];
+      const rows = records.map(function (r) {
+        return [
+          r.timestamp, r.attemptNo, `"${String(r.fullName).replace(/"/g, '""')}"`, r.room, r.studentNumber,
+          Number(r.totalScore).toFixed(2), Number(r.quizScore).toFixed(2), Number(r.missionScore).toFixed(2), Number(r.timeScore).toFixed(2),
+          r.correctCount, r.totalQuestions || TOTAL_QUIZ_COUNT, r.coins, r.obstaclesCleared, r.reachedGoal ? 'สำเร็จ' : 'ไม่ถึงเส้นชัย', r.timeUsedSec, r.timeRemainingSec || 0
+        ].join(',');
+      });
+      return '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
+    }
+
+    function triggerCsvDownload(csvText, filename) {
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadCurrentResultCsv() {
+      if (!activeSummaryRecord) return;
+      const csv = buildCsvString([activeSummaryRecord]);
+      triggerCsvDownload(csv, `health_quest_${activeSummaryRecord.room}_${activeSummaryRecord.studentNumber}.csv`);
+    }
+
+    function exportAllRecordsCsv() {
+      if (!appState.allRecords || appState.allRecords.length === 0) return;
+      const csv = buildCsvString(appState.allRecords);
+      triggerCsvDownload(csv, 'health_quest_all_students.csv');
+    }
+
+    function copyCurrentResultText() {
+      if (!activeSummaryRecord) return;
+      const r = activeSummaryRecord;
+      const text = `ผลคะแนนเกมสุขศึกษา ม.2 | ${r.fullName} (${r.room} เลขที่ ${r.studentNumber}) รอบที่ ${r.attemptNo}/3 | รวม ${Number(r.totalScore).toFixed(2)}/10.00 (คำถาม ${Number(r.quizScore).toFixed(2)}, ภารกิจ ${Number(r.missionScore).toFixed(2)}, เวลา ${Number(r.timeScore).toFixed(2)})`;
+      const statusEl = document.getElementById('sum-submit-status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (statusEl) {
+            statusEl.textContent = 'คัดลอกข้อความสรุปผลคะแนนเรียบร้อยแล้ว';
+            statusEl.className = 'status-banner is-ok';
+            statusEl.classList.remove('hidden');
+          }
+        }).catch(function () {});
+      }
+    }
+
+    function playNextAttempt() {
+      if (!activeSummaryRecord) {
+        returnToRegister();
+        return;
+      }
+      document.getElementById('reg-name').value = activeSummaryRecord.fullName;
+      document.getElementById('reg-room').value = activeSummaryRecord.room;
+      document.getElementById('reg-number').value = activeSummaryRecord.studentNumber;
+      refreshStudentAttemptPreview();
+      startGame();
+    }
+
+    function returnToRegister() {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+      document.getElementById('screen-register').classList.remove('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-summary').classList.add('hidden');
+      refreshStudentAttemptPreview();
+    }
+
+    function bindTouchButton(id, onPress, onRelease) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const press = function (e) {
+        e.preventDefault();
+        ensureAudioContext();
+        btn.classList.add('is-pressed');
+        onPress();
+      };
+      const release = function (e) {
+        e.preventDefault();
+        btn.classList.remove('is-pressed');
+        if (onRelease) onRelease();
+      };
+      btn.addEventListener('pointerdown', press);
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    }
+
+    function setupControls() {
+      window.addEventListener('keydown', function (e) {
+        if (!gameSession || gameSession.finished) return;
+
+        if (gameSession.pausedForQuiz) {
+          const contRow = document.getElementById('quiz-continue-row');
+          const canContinue = contRow && !contRow.classList.contains('hidden');
+          if (canContinue && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            closeQuizOverlay();
+          } else if (e.key >= '1' && e.key <= '4') {
+            selectQuizOption(Number(e.key) - 1);
+          }
+          return;
+        }
+
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          inputState.left = true;
+        } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          inputState.right = true;
+        } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          e.preventDefault();
+          if (!inputState.jumpPressed) {
+            inputState.jumpBufferTimer = 0.12;
+          }
+          inputState.jumpPressed = true;
+        } else if (e.key === 'e' || e.key === 'E') {
+          inputState.interactPressed = true;
+        }
+      });
+
+      window.addEventListener('keyup', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          inputState.left = false;
+        } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          inputState.right = false;
+        } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          inputState.jumpPressed = false;
+        }
+      });
+
+      bindTouchButton('touch-left', function () { inputState.left = true; }, function () { inputState.left = false; });
+      bindTouchButton('touch-right', function () { inputState.right = true; }, function () { inputState.right = false; });
+      bindTouchButton('touch-jump', function () { inputState.jumpBufferTimer = 0.14; }, function () {});
+      bindTouchButton('touch-interact', function () { inputState.interactPressed = true; }, function () {});
+    }
+
+    async function initApp() {
+      setupControls();
+      await loadAppState();
+      refreshStudentAttemptPreview();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
